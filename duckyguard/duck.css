@@ -85,7 +85,10 @@ p { margin: 0; }
 .tabs a { flex: 0 0 auto; border-bottom: 1px solid transparent; padding: 8px 0 6px; font-family: var(--font-mono); font-size: var(--text-label); letter-spacing: var(--track-label); text-transform: uppercase; text-decoration: none; color: var(--color-faint); white-space: nowrap; transition: color var(--dur-fast) var(--ease-out); }
 .tabs a:hover { color: var(--color-text); }
 .tabs a[aria-current="true"] { color: var(--color-text); border-bottom-color: var(--color-accent); }
-.bar .ghost { margin-left: auto; font-size: 17px; padding: 6px 12px 4px; min-height: 36px; }
+.sister-tab { margin-left: auto; flex: 0 0 auto; font-family: var(--font-mono); font-size: var(--text-label); letter-spacing: var(--track-label); text-transform: uppercase; text-decoration: none; color: var(--color-accent); padding: 6px 0; white-space: nowrap; }
+.sister-tab:hover { color: var(--color-accent-hi); text-decoration: underline; }
+.bar .ghost { margin-left: 0; font-size: 17px; padding: 6px 12px 4px; min-height: 36px; }
+@media (max-width: 859px) { .sister-tab { display: none; } .bar .ghost { margin-left: auto; } }
 @media (max-width: 719px) { .home span { display: none; } .tabs { gap: 18px; } .bar-in { gap: 16px; } }
 
 /* ── the scene: the plate stays while the Overview and the replay scroll past it ── */
@@ -198,6 +201,13 @@ td.hit { color: var(--color-accent); }
 .get .decide { margin-top: var(--space-md); }
 .get-id { display: flex; align-items: center; gap: 14px; margin-bottom: var(--space-md); }
 .get-id img { width: 64px; height: 64px; }
+.brew-install { margin: var(--space-md) 0; max-width: 52ch; }
+.brew-line { display: flex; align-items: center; justify-content: space-between; gap: 10px; background: var(--color-paper-2); border: 1px solid var(--color-control); padding: 8px 10px 8px 12px; }
+.brew-line code { font-family: var(--font-mono); font-size: 12.5px; color: var(--color-accent); overflow-x: auto; white-space: nowrap; scrollbar-width: none; }
+.brew-line code::-webkit-scrollbar { display: none; }
+.brew-copy { font-size: 15px; padding: 4px 10px 3px; min-height: 30px; flex: 0 0 auto; }
+.brew-aside { margin-top: 8px; }
+.brew-aside code { font-family: var(--font-mono); font-size: 12px; color: var(--color-text); }
 @media (min-width: 860px) { .get { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); } }
 
 .foot { margin-top: var(--space-sec); border-top: 1px solid var(--color-rule); padding: var(--space-lg) 0 var(--space-xl); }

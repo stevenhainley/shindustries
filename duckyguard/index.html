@@ -46,6 +46,7 @@
     <a href="#proof">Proof</a>
     <a href="#limits">Limits</a>
   </nav>
+  <a class="sister-tab" href="../frameeagle/">FrameEagle 0.1</a>
   <a class="ghost" href="#get" data-short>Get it</a>
 </div></header>
 
@@ -147,7 +148,7 @@
     <div class="tbl-wrap">
       <table>
         <caption class="label">Timing rules alone, no hold · characters that got through, of 124 · 10 November 2026</caption>
-        <thead><tr><th scope="col">What the Flipper typed</th><th scope="col">2.0</th><th scope="col">2.1</th></tr></thead>
+        <thead><tr><th scope="col">What the Flipper typed</th><th scope="col">2.0</th><th scope="col">2.1 / 2.2</th></tr></thead>
         <tbody>
           <tr><th scope="row">Full speed, about 4 ms per key</th><td>11</td><td class="hit">4</td></tr>
           <tr><th scope="row">100 ms per key, right after plug-in</th><td>7</td><td class="hit">1*</td></tr>
@@ -157,7 +158,7 @@
         </tbody>
       </table>
     </div>
-    <p class="fine">* Typed within 30 seconds of an earlier block, which had already primed the detector. One run per row, one device, one Mac. Version 2.0 did not block the two random-timing runs at all. Rubber Ducky, Pico and O.MG devices have not been tested. The method, the recordings and the test harness are in the repository.</p>
+    <p class="fine">* Typed within 30 seconds of an earlier block, which had already primed the detector. One run per row, one device, one Mac. Version 2.0 did not block the two random-timing runs at all; version 2.2 keeps the 2.1 timing core and adds P1/P2 Spotlight and jittered dropper sequence rules plus indefinite Lockdown mode. Rubber Ducky, Pico and O.MG devices have not been tested. The method, the recordings and the test harness are in the repository.</p>
   </div></section>
 
   <section class="sec" id="limits" aria-labelledby="limits-h"><div class="wrap">
@@ -191,6 +192,13 @@
         <p class="get-id"><img src="assets/app-icon-256.png" width="64" height="64" alt=""><span class="label">DuckyGuard · macOS 26 · Apple silicon · Free</span></p>
         <p data-get-copy>Free, and it runs on your Mac alone. After you install it, turn on Input Monitoring and Accessibility for DuckyGuard in System Settings › Privacy &amp; Security. The first-run screen has a button for each.</p>
         <p class="aside" data-get-gk>macOS will block the first launch: open System Settings › Privacy &amp; Security and choose Open Anyway. DMG SHA-256: eecdc382443261e197033eb3d0129f5d3f8698adb3e1d357a0e1a64cf339ff51</p>
+        <div class="brew-install" aria-label="Install via Homebrew">
+          <div class="brew-line">
+            <code id="dg-brew-cmd">brew tap stevenhainley/tap &amp;&amp; brew install --cask duckyguard</code>
+            <button class="ghost brew-copy" type="button" id="dg-brew-copy">Copy</button>
+          </div>
+          <p class="aside brew-aside">Homebrew installs <b>DuckyGuard.app</b> cleanly without the DMG Gatekeeper prompt (or install headless CLI tools with <code>brew install stevenhainley/tap/duckyguard-cli</code>).</p>
+        </div>
         <div class="decide">
           <a class="primary" href="https://github.com/stevenhainley/duckyguard/releases/download/v2.2.0/DuckyGuard-2.2.0.dmg" data-get-btn>Download for Mac</a>
           <a class="ghost" href="https://github.com/stevenhainley/duckyguard" rel="noopener" data-repo-btn>View on GitHub</a>
@@ -209,10 +217,10 @@
 <footer class="foot"><div class="wrap">
   <div class="foot-in label">
     <span>© 2025–2026 sh. industries · Massachusetts, USA</span>
-    <nav aria-label="Footer"><a href="../">sh. industries</a><a href="../glim/">Glim (Lab)</a><a href="../about.html">About</a><a href="../privacy.html">Privacy</a><a href="../terms.html">Terms</a><a href="../refunds.html">Refunds</a></nav>
+    <nav aria-label="Footer"><a href="../">sh. industries</a><a href="../frameeagle/">FrameEagle 0.1</a><a href="../glim/">Glim (Lab)</a><a href="../about.html">About</a><a href="../privacy.html">Privacy</a><a href="../terms.html">Terms</a><a href="../refunds.html">Refunds</a></nav>
     <span>No trackers, no cookies</span>
   </div>
-  <p class="by">Built by Steven Hainley, a cybersecurity student at WPI, for sh. industries. Operating systems trust anything that says it is a keyboard. DuckyGuard is a second opinion on that trust. The duck is drawn with three.js (MIT).</p>
+  <p class="by">Built by Steven Hainley, a cybersecurity student at WPI, for sh. industries. Operating systems trust anything that says it is a keyboard. DuckyGuard is a second opinion on that trust—pair it with sister tool <a href="../frameeagle/">FrameEagle 0.1</a> for 0-100 Wi-Fi &amp; VPN-cloak verification. The duck is drawn with three.js (MIT).</p>
 </div></footer>
 
 <script src="config.js"></script>

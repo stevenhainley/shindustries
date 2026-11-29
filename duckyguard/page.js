@@ -46,6 +46,18 @@
     set("[data-support-btn]", a => { a.href = SUPPORT_URL; a.rel = "noopener"; a.textContent = "Buy me a coffee"; });
     set("[data-support-note]", el => { el.hidden = false; el.textContent = "Secure checkout by Stripe. You choose the amount."; });
   }
+  const brewCopy = $("dg-brew-copy"), brewCmd = $("dg-brew-cmd");
+  if (brewCopy && brewCmd) {
+    brewCopy.addEventListener("click", () => {
+      const cmd = brewCmd.textContent || "brew tap stevenhainley/tap && brew install --cask duckyguard";
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(cmd).then(() => {
+          brewCopy.textContent = "Copied";
+          setTimeout(() => { brewCopy.textContent = "Copy"; }, 1600);
+        });
+      }
+    });
+  }
 
   /* ---------- 2 · tabs ---------- */
   const tabs = qa("#tabs a"), byId = Object.fromEntries(tabs.map(a => [a.getAttribute("href").slice(1), a]));

@@ -1,0 +1,2 @@
+/* sh. industries — Multi-Angle 3D Head Metadata (pairs with sh-head-atlas.png) */
+window.SH_HEAD_DATA = {"atlasCols":7,"sliceWidth":96,"pitchSliceIndices":[17,18,9,19,20],"atlasFile":"./sh-head-atlas.png","neutralYawSlice":9,"version":1,"pitchAngles":[-22.28,-9.76,1.05,9.49,19.34],"atlasRows":3,"sliceHeight":108,"yawSliceIndices":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16],"yawAngles":[-54.38,-47.68,-41.31,-35.77,-30.28,-23.77,-18.15,-12.22,-5.67,1.32,6.06,12.04,18.11,23.99,30.23,35.77,41.92]};

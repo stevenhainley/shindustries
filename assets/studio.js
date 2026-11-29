@@ -1,4 +1,4 @@
-/* sh. industries studio homepage interactive console (strict CSP). */
+/* sh. industries studio homepage interactive console & brew copy bar (strict CSP). */
 (function(){
   'use strict';
 
@@ -21,4 +21,22 @@
       if (badge) badge.textContent = label;
     });
   });
+
+  var brewBtn = document.getElementById('st-brew-copy');
+  var brewCmd = document.getElementById('st-brew-cmd');
+  if (brewBtn && brewCmd) {
+    brewBtn.addEventListener('click', function(){
+      var text = brewCmd.textContent || 'brew tap stevenhainley/tap && brew install --cask duckyguard && brew install frameeagle';
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function(){
+          brewBtn.textContent = 'Copied';
+          brewBtn.classList.add('copied');
+          setTimeout(function(){
+            brewBtn.textContent = 'Copy';
+            brewBtn.classList.remove('copied');
+          }, 1800);
+        });
+      }
+    });
+  }
 })();

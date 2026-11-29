@@ -1,5 +1,5 @@
-# Cloudflare Pages headers. Strict CSP: no inline scripts anywhere on the site (every script is a file under /assets or /duckyguard),
-# inline <style> blocks and style="" attributes are allowed, nothing loads from a third party. No trackers, no cookies.
+# Cloudflare Pages headers. Strict CSP: no inline scripts anywhere on the site (every script is a file under /assets, /duckyguard, /frameeagle, or /ascii-head-3d),
+# nothing loads from a third party. No trackers, no cookies.
 /*
   Content-Security-Policy: default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; connect-src 'self' https://*.shindustries.co; manifest-src 'self'; form-action 'self' mailto:; base-uri 'self'; frame-ancestors 'none'; object-src 'none'; upgrade-insecure-requests
   X-Content-Type-Options: nosniff
@@ -33,6 +33,24 @@
   Cache-Control: public, max-age=2592000
 
 /duckyguard/vendor/*
+  Cache-Control: public, max-age=86400, must-revalidate
+
+/frameeagle/assets/*
+  Cache-Control: public, max-age=2592000
+
+/frameeagle/*.css
+  Cache-Control: public, max-age=86400, must-revalidate
+
+/frameeagle/*.js
+  Cache-Control: public, max-age=86400, must-revalidate
+
+/ascii-head-3d/*.png
+  Cache-Control: public, max-age=2592000
+
+/ascii-head-3d/*.css
+  Cache-Control: public, max-age=86400, must-revalidate
+
+/ascii-head-3d/*.js
   Cache-Control: public, max-age=86400, must-revalidate
 
 /assets/*.css
