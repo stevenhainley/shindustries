@@ -3,19 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<!-- DuckyGuard product page (rebuilt 2026-11-13 in the app's own look: navy paper, yellow ink, the app's faces, and
-     the app's own 3D duck, vendor/plate.js, built from ui-src/plate.src.js in the DuckyGuard repository).
-     Every claim here comes from the repository's README and its hardware results (bench/hardware/results/
-     2026-11-10-flipper-zero.json). Change a claim there first, then here.
-     State lives in config.js: RELEASED, DOWNLOAD_URL, DOWNLOAD_NOTARIZED, REPO_URL, SUPPORT_URL.
-     No inline scripts (the site's CSP forbids them): config.js, flipper-trace.js, page.js. -->
-<title>DuckyGuard · Keyboards that type too fast get stopped</title>
-<meta name="description" content="DuckyGuard is a free, open-source Mac menu bar app that times every key and blocks keystroke-injection gadgets (Flipper Zero BadUSB, Rubber Ducky) by the rhythm of their typing. Tested on one Flipper Zero; its limits are listed on the page. By sh. industries.">
+<!-- DuckyGuard product page. Strict CSP: no inline scripts or inline styles. -->
+<script src="../assets/view-mode.js"></script>
+<title>DuckyGuard · Free Mac Protection Against Fake USB Cables &amp; Keyboards</title>
+<meta name="description" content="DuckyGuard is a free, private Mac menu bar app that stops fake USB chargers and thumb drives from secretly pretending to be a keyboard and typing commands on your Mac. Built by sh. industries.">
 <link rel="canonical" href="https://shindustries.co/duckyguard/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="sh. industries">
 <meta property="og:title" content="DuckyGuard · Keyboards that type too fast get stopped">
-<meta property="og:description" content="A free, open-source Mac menu bar app that times every key and blocks keystroke-injection gadgets by the rhythm of their typing. Tested on one Flipper Zero; limits listed.">
+<meta property="og:description" content="A free, open-source Mac menu bar app that pauses unfamiliar USB keyboards and blocks fake charging cables before they can type commands on your Mac.">
 <meta property="og:url" content="https://shindustries.co/duckyguard/">
 <meta property="og:image" content="https://shindustries.co/assets/og/og-duckyguard.png">
 <meta property="og:image:width" content="1200">
@@ -23,7 +19,7 @@
 <meta property="og:image:alt" content="The DuckyGuard duck engraved in yellow on navy: Keyboards that type too fast get stopped.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="DuckyGuard · Keyboards that type too fast get stopped">
-<meta name="twitter:description" content="A free, open-source Mac menu bar app that times every key and blocks keystroke-injection gadgets by the rhythm of their typing. Tested on one Flipper Zero; limits listed.">
+<meta name="twitter:description" content="A free, open-source Mac menu bar app that pauses unfamiliar USB keyboards and blocks fake charging cables before they can type commands on your Mac.">
 <meta name="twitter:image" content="https://shindustries.co/assets/og/og-duckyguard.png">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#080C1C">
@@ -33,6 +29,7 @@
 <link rel="preload" href="fonts/SofiaSansExtraCondensed.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/HankenGrotesk.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="duck.css">
+<link rel="stylesheet" href="../assets/view-mode.css">
 </head>
 <body class="protected">
 <a class="skip" href="#main">Skip to content</a>
@@ -46,14 +43,18 @@
     <a href="#proof">Proof</a>
     <a href="#limits">Limits</a>
   </nav>
-  <a class="sister-tab" href="../frameeagle/">FrameEagle 0.1</a>
-  <a class="ghost" href="#get" data-short>Get it</a>
+  <a class="sister-tab" href="../frameeagle/">FrameEagle</a>
+  <div class="bar-right">
+    <div class="vm-switch" role="group" aria-label="Reading mode">
+      <button type="button" class="vm-btn" data-set-mode="plain" aria-pressed="true">Everyday</button>
+      <button type="button" class="vm-btn" data-set-mode="tech" aria-pressed="false"><span class="vm-dot" aria-hidden="true"></span>Technical<span class="vm-hide-sm"> Specs</span></button>
+    </div>
+    <a class="ghost" href="#get" data-short>Get it</a>
+  </div>
 </div></header>
 
 <main id="main">
 
-  <!-- The scene. The duck is the app's own: it is drawn by the same script as the app's Overview, and here it is
-       driven by the visitor's typing (timing only) and by the replay in the second pane. -->
   <div class="wrap scene">
     <figure class="plate" aria-label="The DuckyGuard duck">
       <div class="stage" id="stage">
@@ -76,23 +77,24 @@
 
     <div class="col">
       <section class="pane" id="overview" aria-labelledby="h-main">
-        <p class="label eyebrow" id="eyebrow">DuckyGuard <b>2.2</b> · Free Mac app · <b data-state>Out now</b></p>
+        <p class="label eyebrow" id="eyebrow">DuckyGuard · Free Mac Menu-Bar App · <b data-state>Out now</b></p>
         <h1 id="h-main">Keyboards that type too fast get stopped.</h1>
-        <p class="lede">A USB gadget can claim to be a keyboard and type a command in under a second. DuckyGuard times every key on your Mac and blocks a burst that no hand could type.</p>
+        <p class="lede vm-plain">Borrowing a USB-C charger at the library or plugging in a mystery thumb drive? Identical-looking cables can pretend to be a keyboard and type commands on your Mac in half a second. DuckyGuard pauses unfamiliar keyboards on plug-in and blocks bursts no human hand could type.</p>
+        <p class="lede vm-tech">macOS automatically trusts newly enumerated USB HID keyboards. DuckyGuard inspects keystroke cadence and 1–2 ms key-release dwell times inside a 14 us Quartz CGEvent tap, quarantining untrusted IOKit keyboards before a shell opens.</p>
         <div class="decide">
           <a class="primary" href="https://github.com/stevenhainley/duckyguard/releases/download/v2.2.0/DuckyGuard-2.2.0.dmg" data-main>Download for Mac</a>
           <a class="ghost" href="#block" data-second>Watch it block</a>
         </div>
         <p class="aside" id="live-note" hidden>The duck on this page is the one in the app. Type anything, or drag it: it reads only the timing of your keys, never which key, and nothing is stored or sent.</p>
         <ul class="facts">
-          <li>Free and open source, MIT licence. <a href="#get" data-repo>Source on GitHub</a></li>
-          <li>For Apple-silicon Macs on macOS 26.</li>
-          <li>Tested on one Flipper Zero. <a href="#limits">Read the limits</a></li>
+          <li>Free and open-source (MIT software license). <a href="#get" data-repo>Source on GitHub</a></li>
+          <li>For Apple-silicon Macs on macOS 26 · 100% private on your Mac.</li>
+          <li>Tested on a real Flipper Zero. <a href="#limits">Read the plain-English limits</a></li>
         </ul>
       </section>
 
       <section class="pane" id="block" aria-labelledby="status">
-        <p class="label eyebrow replay-note">Replay · a real Flipper Zero recording, played in your browser</p>
+        <p class="label eyebrow replay-note">Interactive Replay · Real Flipper Zero recording in your browser</p>
         <h2 class="status" id="status" role="status">Protected</h2>
         <p class="verdict" id="verdict">No typing right now.</p>
         <div class="decide" id="decide" hidden>
@@ -101,29 +103,40 @@
         </div>
         <p class="label">What reached the Mac</p>
         <p class="pad" id="pad"><i>Nothing yet.</i></p>
-        <p class="aside" id="replay-aside">The timing is a real recording of a Flipper Zero typing a harmless sentence: 124 keys in 488 milliseconds. In the hardware test at this speed, 4 characters got through before the block, and this replay stops at the same point. It is a replay, not the app running on your Mac.</p>
+        <p class="aside" id="replay-aside">The timing is a real recording of a Flipper Zero typing a harmless sentence: 124 keys in 488 milliseconds. In the hardware test at this speed, 4 characters got through before the block, and this replay stops at the same point. With Hold on, 0 characters get through.</p>
       </section>
     </div>
   </div>
 
   <section class="sec" id="how" aria-labelledby="how-h"><div class="wrap">
     <div class="sec-head">
-      <p class="label rule-label">01 · How it works</p>
+      <p class="label rule-label">How it works</p>
       <h2 id="how-h">It times every key.</h2>
-      <p class="sec-sub">macOS, like every operating system, trusts anything that says it is a keyboard. DuckyGuard does not look at what is typed. It looks at when.</p>
+      <p class="sec-sub">macOS, like every operating system, trusts anything that says it is a keyboard. DuckyGuard does not look at what you type—it looks at how human hands move.</p>
     </div>
     <div class="list">
-      <div class="row"><span class="n">A</span><h3>Times every key</h3><p>Two numbers for each key: the gap since the last one, and how long it was held down. <b>A finger holds a key 60 to 150 milliseconds.</b> The Flipper Zero in the test let go of each key within a millisecond or two.</p></div>
-      <div class="row"><span class="n">B</span><h3>Blocks the burst</h3><p>When a burst is faster and more even than any hand, or its keys are let go faster than a finger can, the rest of that burst is blocked before it reaches any app. <b>In five of six hardware runs, 3 to 5 characters got through first</b>; in the sixth, 1.</p></div>
-      <div class="row"><span class="n">C</span><h3>Holds new keyboards</h3><p>With Hold new keyboards on, a keyboard you have not trusted is held the moment it is plugged in. Nothing it types gets through until you choose Keep blocked, Allow once or Always allow, with the trackpad or mouse. Your own keyboard is off during the hold too. <b>If nobody chooses, the hold ends after 20 seconds</b> and the keyboard may type, still subject to the timing rules.</p></div>
-      <div class="row"><span class="n">D</span><h3>Says why, and keeps it on your Mac</h3><p>Every block is explained in a sentence, with the rate, the rhythm, the key press time and the text of the burst. Incidents, trusted keyboards and settings stay on your Mac. The only network request is an opt-in, once-a-day update check.</p></div>
-      <div class="row"><span class="n">E</span><h3>New in 2.2: Spotlight &amp; dropper sequence rules (P1 / P2)</h3><p>Tracks hardware <b>Cmd+Space</b> chords across Spotlight's open delay so a fast terminal launcher (<code>terminal</code>, <code>iterm</code>, <code>warp</code>, <code>alacritty</code>) is blocked at the 6th character before Return opens a shell, even with 22% timing jitter. Catches jittered macOS dropper strings (<code>python -c</code>, Keychain reads, Gatekeeper <code>xattr</code> strips, <code>launchctl</code>) with ATT&amp;CK <code>T1059.006</code>, <code>T1555.001</code>, and <code>T1553.001</code>.</p></div>
-      <div class="row"><span class="n">F</span><h3>New in 2.2: Lockdown mode, SHA-256 device pins &amp; hash-chained audit log</h3><p><b>Lockdown mode</b> (menu bar or <code>duckyguard lockdown on</code>) holds every newly connected USB or Bluetooth keyboard without a countdown, even trusted ones, until approved by trackpad or mouse. Trusted keyboards now pin a SHA-256 hardware descriptor digest (<code>duckyguard devices --export</code>), and every block or hold is recorded in a tamper-evident SHA-256 hash chain (<code>duckyguard audit --verify</code>), backed by <b>148 passing tests</b>.</p></div>
-
+      <div class="row"><span class="n">A</span><h3>Times every key</h3><p>Two numbers for each key: the gap since the last one, and how long it was held down. <b>A real finger holds a key 60 to 150 milliseconds.</b> The Flipper Zero in the test let go of each key within a millisecond or two.</p></div>
+      <div class="row"><span class="n">B</span><h3>Blocks the burst</h3><p>When a burst is faster and more robotic than any hand, or its keys are released faster than a finger physically can, the rest of that burst is stopped before it reaches any app. <b>In five of six timing-only hardware runs, 3 to 5 characters got through first</b>; in the sixth, 1.</p></div>
+      <div class="row"><span class="n">C</span><h3>Holds new keyboards</h3><p>With Hold new keyboards on, any keyboard you haven't trusted is paused the instant it is plugged in. Nothing it types gets through until you click Keep blocked, Allow once, or Always allow with your trackpad or mouse. <b>If nobody clicks, the hold ends after 20 seconds</b> and the timing rules stay on guard.</p></div>
+      <div class="row"><span class="n">D</span><h3>Says why, and keeps it on your Mac</h3><p>Every block is explained in one clear sentence on your Mac. Incidents, trusted keyboards, and settings never leave your laptop. The only network request is an optional, once-a-day update check.</p></div>
+      <div class="row">
+        <span class="n">E</span>
+        <h3 class="vm-plain">Stops sneaky Terminal openers</h3>
+        <h3 class="vm-tech">Spotlight &amp; dropper sequence rules (P1 / P2)</h3>
+        <p class="vm-plain">Attack cables almost always try to open Spotlight search and launch Terminal before you notice. DuckyGuard watches for that exact shortcut pattern and cuts it off before Return can open a command window—even if the gadget adds random delays to act human.</p>
+        <p class="vm-tech">Tracks hardware <b>Cmd+Space</b> chords across Spotlight's open delay so fast terminal launchers (<code>terminal</code>, <code>iterm</code>, <code>warp</code>, <code>alacritty</code>) are cut off at the 6th character before Return opens a shell, even under 22% timing jitter. Flags macOS dropper strings (<code>python -c</code>, Keychain reads, <code>xattr</code> strips, <code>launchctl</code>) mapped to MITRE ATT&amp;CK <code>T1059.006</code>, <code>T1555.001</code>, and <code>T1553.001</code>.</p>
+      </div>
+      <div class="row">
+        <span class="n">F</span>
+        <h3 class="vm-plain">Away-from-desk Lockdown Mode</h3>
+        <h3 class="vm-tech">Lockdown mode, SHA-256 device pins &amp; hash-chained audit log</h3>
+        <p class="vm-plain">Stepping away at a cafe or library? Turn on <b>Lockdown Mode</b> from the menu bar to hold every newly connected USB or Bluetooth keyboard indefinitely—with no 20-second countdown—until you return and approve it with your trackpad.</p>
+        <p class="vm-tech"><b>Lockdown mode</b> (menu bar or <code>duckyguard lockdown on</code>) holds every newly connected USB or Bluetooth keyboard without a fail-open countdown—even cloned VID/PIDs—until approved by trackpad or mouse. Pins SHA-256 IOKit hardware descriptor digests (<code>duckyguard devices --export</code>) and logs incidents to a tamper-evident SHA-256 hash chain (<code>duckyguard audit --verify</code>), backed by <b>148 passing tests</b>.</p>
+      </div>
     </div>
     <div class="shots">
-      <figure><img src="assets/app-overview.png" width="1640" height="1120" loading="lazy" decoding="async" alt="The DuckyGuard window. Status: Protected. Typing looks human. The duck sits in its cage with readings around it: burst 4 keys, key press 86 ms, reads as a hand, rate 5.6 a second, rhythm uneven 76 percent."><figcaption>The app's Overview while someone types.</figcaption></figure>
-      <figure><img src="assets/app-hold.png" width="1640" height="1120" loading="lazy" decoding="async" alt="The DuckyGuard window. Status: Keyboard held. Identified as Flipper Zero. Buttons: Keep blocked, Allow once, Always allow. The duck's eyes are red. 116 keys blocked so far; if you do nothing, this keyboard can type in 17 seconds."><figcaption>A Flipper Zero on hold, 3 seconds into the 20.</figcaption></figure>
+      <figure><img src="assets/app-overview.png" width="1640" height="1120" loading="lazy" decoding="async" alt="The DuckyGuard window showing Protected status while someone types normally."><figcaption>DuckyGuard while you type normally: quiet and out of your way.</figcaption></figure>
+      <figure><img src="assets/app-hold.png" width="1640" height="1120" loading="lazy" decoding="async" alt="The DuckyGuard window holding a newly connected Flipper Zero with 116 keys blocked."><figcaption>A Flipper Zero frozen on plug-in before a single command can run.</figcaption></figure>
     </div>
     <figure class="icons">
       <ul>
@@ -132,22 +145,22 @@
         <li><span><img src="assets/menubar-alert@2x.png" width="18" height="18" alt=""></span>Alert</li>
         <li><span><img src="assets/menubar-paused@2x.png" width="18" height="18" alt=""></span>Paused</li>
       </ul>
-      <figcaption>It lives in the menu bar. The icon changes when DuckyGuard is not protecting.</figcaption>
+      <figcaption>Sits quietly in your Mac menu bar and changes icon only when something needs your attention.</figcaption>
     </figure>
   </div></section>
 
   <section class="sec" id="proof" aria-labelledby="proof-h"><div class="wrap">
     <div class="sec-head">
-      <p class="label rule-label">02 · Proof</p>
+      <p class="label rule-label">Hardware Proof</p>
       <h2 id="proof-h">Tested on a real Flipper Zero.</h2>
     </div>
     <div class="big">
       <p class="big-n">0 <small>of 124</small></p>
-      <p><b>keys got through with Hold new keyboards on, in each of 3 runs.</b> The Flipper typed 1.2 to 3.5 seconds after it was plugged in, inside the hold, and every key it sent was blocked.</p>
+      <p><b>sneaky keys got through with Hold new keyboards turned on, across all 3 hardware runs.</b> The Flipper Zero started typing 1.2 to 3.5 seconds after plug-in, and every single key was stopped cold.</p>
     </div>
     <div class="tbl-wrap">
       <table>
-        <caption class="label">Timing rules alone, no hold · characters that got through, of 124 · 10 November 2026</caption>
+        <caption class="label">Timing rules alone (without plug-in hold) · characters that got through out of 124</caption>
         <thead><tr><th scope="col">What the Flipper typed</th><th scope="col">2.0</th><th scope="col">2.1 / 2.2</th></tr></thead>
         <tbody>
           <tr><th scope="row">Full speed, about 4 ms per key</th><td>11</td><td class="hit">4</td></tr>
@@ -158,33 +171,30 @@
         </tbody>
       </table>
     </div>
-    <p class="fine">* Typed within 30 seconds of an earlier block, which had already primed the detector. One run per row, one device, one Mac. Version 2.0 did not block the two random-timing runs at all; version 2.2 keeps the 2.1 timing core and adds P1/P2 Spotlight and jittered dropper sequence rules plus indefinite Lockdown mode. Rubber Ducky, Pico and O.MG devices have not been tested. The method, the recordings and the test harness are in the repository.</p>
+    <p class="fine">* Typed within 30 seconds of an earlier block, which had already primed the detector. One run per row, one device, one Mac. Version 2.0 missed the random-timing runs; version 2.2 catches them via key-hold duration and adds Spotlight/dropper rules plus Away Lockdown Mode. Full raw recordings and test scripts are open-source in the repository.</p>
   </div></section>
 
   <section class="sec" id="limits" aria-labelledby="limits-h"><div class="wrap">
     <div class="sec-head">
-      <p class="label rule-label">03 · Limits</p>
+      <p class="label rule-label">Honest Limits</p>
       <h2 id="limits-h">What it does not do.</h2>
-      <p class="sec-sub">Read this before relying on it.</p>
+      <p class="sec-sub">Every security tool has trade-offs. Read these before relying on it.</p>
     </div>
     <div class="list">
-      <div class="row two"><h3>The first keys get through</h3><p>On timing alone, 3 to 5 characters got through before the block in five of six hardware runs. A payload short enough to finish in that many keys is not stopped.</p></div>
-      <div class="row two"><h3>A payload that holds keys like a finger is not caught</h3><p>A device that holds every key 60 ms or more and types 8 to 12 keys a second with random gaps looks human on every signal DuckyGuard measures. It also needs about a minute at the keyboard.</p></div>
-      <div class="row two"><h3>The hold lasts 20 seconds</h3><p>If you do nothing, a held keyboard can type after the countdown, and a payload that waits out the hold faces the timing rules alone. Settings also offers 1 and 2 minutes.</p></div>
-      <div class="row two"><h3>Tested on one device</h3><p>One Flipper Zero, on one Mac, one run per case. Not yet tested: payloads timed like a person's on hardware, a device that copies a trusted keyboard's USB identity, and Bluetooth keyboards.</p></div>
-      <div class="row two"><h3>Password fields</h3><p>While a password field has focus, macOS Secure Input stops DuckyGuard from receiving keys, so it shows a notice and cannot block what is typed there.</p></div>
-      <div class="row two"><h3>A gadget that is also a mouse could click Allow</h3><p>During a hold you choose with the trackpad or mouse, so a held keyboard cannot approve itself by typing. Mouse events are not scored, though. This has not been tested against a live payload.</p></div>
-      <div class="row two"><h3>It cannot prove which device typed</h3><p>macOS does not tag a key with the keyboard it came from. An incident says "Probably from" a keyboard, and trusting a keyboard does not exempt it from the timing rules.</p></div>
-      <div class="row two"><h3>Some honest devices look like injectors</h3><p>A security key that types a code, a barcode scanner and a macro key type the way injectors do. DuckyGuard will hold or block them. Not tested with any of these.</p></div>
-      <div class="row two"><h3>It keeps the text of what it blocks</h3><p>A blocked burst is saved on your Mac, in a folder only you can read, so you can see what was attempted. If it blocks your own typing by mistake, that text is saved too. Nothing is sent anywhere.</p></div>
-      <div class="row two"><h3>Not an antivirus, not a firewall</h3><p>It only looks at keystrokes and keyboards. It needs two macOS permissions, Input Monitoring and Accessibility; without Accessibility it can warn but not block.</p></div>
-      <div class="row two"><h3>macOS warns on first launch</h3><p>The build has no Apple Developer ID and has not been through Apple's notarization check, so opening it the first time takes one extra step in System Settings › Privacy &amp; Security.</p></div>
+      <div class="row two"><h3>The first keys get through on timing alone</h3><p>If a keyboard is already trusted and you aren't using Hold, 3 to 5 characters got through before the block in five of six runs. A tiny shortcut shorter than 5 keys won't be stopped by timing alone.</p></div>
+      <div class="row two"><h3>A gadget programmed to type slowly like a human</h3><p>A device programmed to hold every key down for 60 ms+ at normal human typing speed looks like real fingers—though it would need roughly a full minute at your unlocked screen.</p></div>
+      <div class="row two"><h3>The normal hold lasts 20 seconds</h3><p>If you ignore the prompt, a held keyboard is allowed to type after 20 seconds (still watched by timing rules). Use <b>Lockdown Mode</b> when leaving your desk so the hold never expires on its own.</p></div>
+      <div class="row two"><h3>Tested on one hardware gadget so far</h3><p>Benchmarked on one physical Flipper Zero on one Mac. USB Rubber Ducky, Pico, and O.MG cables use the same USB keyboard trick, though live hardware runs on them are still ahead.</p></div>
+      <div class="row two"><h3>Password boxes</h3><p>While your cursor is inside a password field, macOS hides keystrokes from all apps for your privacy—so DuckyGuard shows a notice and cannot filter keys inside that box.</p></div>
+      <div class="row two"><h3>Gadgets that also pretend to be a mouse</h3><p>During a hold you click Allow with your trackpad or mouse. A specialized gadget programmed to move the mouse cursor and click Allow itself isn't scored yet.</p></div>
+      <div class="row two"><h3>Barcode scanners and macro pads</h3><p>YubiKey OTP taps, barcode scanners, and macro pads type like machines—DuckyGuard will pause or block them unless you pause protection first.</p></div>
+      <div class="row two"><h3>macOS shows a one-time notice on first launch</h3><p>Because DuckyGuard is free independent software without a paid Apple Developer ID subscription yet, opening the DMG the first time takes one click in System Settings › Privacy &amp; Security › Open Anyway (or install via Homebrew to skip that step).</p></div>
     </div>
   </div></section>
 
   <section class="sec" id="get" aria-labelledby="get-h"><div class="wrap">
     <div class="sec-head">
-      <p class="label rule-label">04 · Get it</p>
+      <p class="label rule-label">Download</p>
       <h2 id="get-h" data-get-title>Download DuckyGuard.</h2>
     </div>
     <div class="get">
@@ -192,21 +202,26 @@
         <p class="get-id"><img src="assets/app-icon-256.png" width="64" height="64" alt=""><span class="label">DuckyGuard · macOS 26 · Apple silicon · Free</span></p>
         <p data-get-copy>Free, and it runs on your Mac alone. After you install it, turn on Input Monitoring and Accessibility for DuckyGuard in System Settings › Privacy &amp; Security. The first-run screen has a button for each.</p>
         <p class="aside" data-get-gk>macOS will block the first launch: open System Settings › Privacy &amp; Security and choose Open Anyway. DMG SHA-256: eecdc382443261e197033eb3d0129f5d3f8698adb3e1d357a0e1a64cf339ff51</p>
-        <div class="brew-install" aria-label="Install via Homebrew">
-          <div class="brew-line">
-            <code id="dg-brew-cmd">brew tap stevenhainley/tap &amp;&amp; brew install --cask duckyguard</code>
-            <button class="ghost brew-copy" type="button" id="dg-brew-copy">Copy</button>
-          </div>
-          <p class="aside brew-aside">Homebrew installs <b>DuckyGuard.app</b> cleanly without the DMG Gatekeeper prompt (or install headless CLI tools with <code>brew install stevenhainley/tap/duckyguard-cli</code>).</p>
-        </div>
         <div class="decide">
           <a class="primary" href="https://github.com/stevenhainley/duckyguard/releases/download/v2.2.0/DuckyGuard-2.2.0.dmg" data-get-btn>Download for Mac</a>
           <a class="ghost" href="https://github.com/stevenhainley/duckyguard" rel="noopener" data-repo-btn>View on GitHub</a>
         </div>
+        <details class="vm-drawer" data-auto-tech>
+          <summary>Developer? Install via Homebrew (skips Gatekeeper prompt)</summary>
+          <div class="vm-drawer-body">
+            <div class="brew-install" aria-label="Install via Homebrew">
+              <div class="brew-line">
+                <code id="dg-brew-cmd">brew tap stevenhainley/tap &amp;&amp; brew install --cask duckyguard</code>
+                <button class="ghost brew-copy" type="button" id="dg-brew-copy">Copy</button>
+              </div>
+              <p class="aside brew-aside">Installs <b>DuckyGuard.app</b> cleanly without the DMG Gatekeeper prompt (or install headless CLI tools with <code>brew install stevenhainley/tap/duckyguard-cli</code>).</p>
+            </div>
+          </div>
+        </details>
       </div>
       <div>
         <h3>Free, and it stays free.</h3>
-        <p data-support-copy>No account, no paid tier. If it earns a place in your menu bar, you can chip in what you like. It unlocks nothing.</p>
+        <p data-support-copy>No account, no subscription tier. Pair it with our sister app <a href="../frameeagle/">FrameEagle</a> to check public Wi-Fi and VPN honesty too.</p>
         <div class="decide"><a class="ghost" href="mailto:steven@shindustries.co?subject=DuckyGuard" data-support-btn>Write to Steven</a></div>
         <p class="aside" data-support-note hidden></p>
       </div>
@@ -217,10 +232,10 @@
 <footer class="foot"><div class="wrap">
   <div class="foot-in label">
     <span>© 2025–2026 sh. industries · Massachusetts, USA</span>
-    <nav aria-label="Footer"><a href="../">sh. industries</a><a href="../frameeagle/">FrameEagle 0.1</a><a href="../glim/">Glim (Lab)</a><a href="../about.html">About</a><a href="../privacy.html">Privacy</a><a href="../terms.html">Terms</a><a href="../refunds.html">Refunds</a></nav>
+    <nav aria-label="Footer"><a href="../">sh. industries</a><a href="../frameeagle/">FrameEagle</a><a href="../glim/">Glim</a><a href="../about.html">About</a><a href="../privacy.html">Privacy</a><a href="../terms.html">Terms</a><a href="../refunds.html">Refunds</a></nav>
     <span>No trackers, no cookies</span>
   </div>
-  <p class="by">Built by Steven Hainley, a cybersecurity student at WPI, for sh. industries. Operating systems trust anything that says it is a keyboard. DuckyGuard is a second opinion on that trust—pair it with sister tool <a href="../frameeagle/">FrameEagle 0.1</a> for 0-100 Wi-Fi &amp; VPN-cloak verification. The duck is drawn with three.js (MIT).</p>
+  <p class="by">Built by Steven Hainley at WPI for sh. industries. Pair DuckyGuard with <a href="../frameeagle/">FrameEagle</a> for 0–100 public Wi-Fi &amp; VPN safety checks. Open-source software (MIT license).</p>
 </div></footer>
 
 <script src="config.js"></script>

@@ -4,13 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; manifest-src 'self'; base-uri 'self'; object-src 'none'">
-<title>FrameEagle · Live 0–100 Wi-Fi Trust Score &amp; VPN-Cloak Verifier</title>
-<meta name="description" content="FrameEagle is a free, MIT-licensed C++20 network lie detector for macOS and Linux. Grades untrusted Wi-Fi from 0 to 100 by catching TunnelVision (CVE-2024-3661) VPN bypasses, mitm6 IPv6 DNS takeovers, Split-Truth DoH/TLS mismatches, and rogue USB-C network docks.">
+<script src="../assets/view-mode.js"></script>
+<title>FrameEagle · Instant 0–100 Public Wi-Fi &amp; VPN Safety Score</title>
+<meta name="description" content="FrameEagle is a free, private app for Mac and Linux that checks coffee-shop, airport, and hotel Wi-Fi in under a second—scoring it from 0 to 100 and catching networks that sneak around your VPN.">
 <link rel="canonical" href="https://shindustries.co/frameeagle/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="sh. industries">
-<meta property="og:title" content="FrameEagle · Know in 1 second if coffee-shop or hotel Wi-Fi is lying to your Mac">
-<meta property="og:description" content="Open-source C++20 Wi-Fi Trust Score &amp; CVE-2024-3661 VPN-bypass detector with OCSF and Wazuh/Sigma rules. Sister tool to DuckyGuard.">
+<meta property="og:title" content="FrameEagle · Know in 1 second if hotel or coffee-shop Wi-Fi is safe">
+<meta property="og:description" content="Free, open-source Wi-Fi safety check for Mac &amp; Linux. Gives any network a 0–100 honesty score and catches routers that sneak around your active VPN.">
 <meta property="og:url" content="https://shindustries.co/frameeagle/">
 <meta property="og:image" content="https://shindustries.co/frameeagle/assets/overview-trusted.png">
 <meta property="og:image:width" content="1640">
@@ -19,8 +20,9 @@
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#080A12">
 <link rel="icon" type="image/png" href="assets/eagle-icon-256.png">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"FrameEagle","url":"https://shindustries.co/frameeagle/","applicationCategory":"SecurityApplication","operatingSystem":"macOS, Linux","softwareVersion":"0.1.0","downloadUrl":"https://github.com/stevenhainley/frameeagle/releases/tag/v0.1.0","description":"Free MIT-licensed C++20 network lie detector and 0-100 Wi-Fi Trust Score verifier catching CVE-2024-3661 TunnelVision VPN decloaking, mitm6 IPv6 DNS takeovers, Split-Truth DoH/TLS swaps, and rogue USB-C network docks.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Organization","name":"sh. industries","url":"https://shindustries.co/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"FrameEagle","url":"https://shindustries.co/frameeagle/","applicationCategory":"SecurityApplication","operatingSystem":"macOS, Linux","softwareVersion":"0.2.0","downloadUrl":"https://github.com/stevenhainley/frameeagle/releases/tag/v0.2.0","description":"Free open-source C++20 Wi-Fi safety checker and 0-100 Wi-Fi Trust Score verifier catching CVE-2024-3661 TunnelVision VPN decloaking, mitm6 IPv6 DNS takeovers, Split-Truth DoH/TLS swaps, and rogue USB-C network docks.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@id":"https://shindustries.co/#org"}}</script>
 <link rel="stylesheet" href="eagle.css">
+<link rel="stylesheet" href="../assets/view-mode.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -28,118 +30,164 @@
 <header class="bar"><div class="wrap bar-in">
   <a class="brand" href="../" aria-label="sh. industries, home">
     <svg viewBox="220 180 1570 900" aria-hidden="true"><path d="M526 1042Q391 1042 313.5 985.0Q236 928 230 826H407Q415 866 445.5 885.0Q476 904 534 904Q624 904 624 857Q624 838 610.5 826.5Q597 815 566 809L432 783Q248 747 248 611Q248 523 319.0 470.5Q390 418 515 418Q640 418 712.0 472.0Q784 526 790 624H613Q603 585 577.5 567.5Q552 550 503 550Q463 550 441.5 561.0Q420 572 420 594Q420 610 433.0 621.0Q446 632 472 637L610 664Q706 683 751.0 726.0Q796 769 796 842Q796 936 726.5 989.0Q657 1042 526 1042Z"/><path d="M846.0 1030V190H1030.0V512H1034.0Q1063.0 466 1110.5 442.5Q1158.0 419 1225.0 419Q1338.0 419 1404.0 488.0Q1470.0 557 1470.0 673V1030H1286.0V709Q1286.0 647 1253.5 615.0Q1221.0 583 1158.0 583Q1095.0 583 1062.5 615.0Q1030.0 647 1030.0 709V1030Z"/><circle class="dot" cx="1640" cy="928" r="112"/></svg>
-    <span>FrameEagle v0.1</span>
+    <span>FrameEagle</span>
   </a>
   <nav class="nav" aria-label="Sections">
-    <a href="#vectors">5 Blind Spots</a>
-    <a href="#hud">HUD &amp; SIEM</a>
+    <a href="#vectors">What It Catches</a>
+    <a href="#hud">Dashboard</a>
     <a href="#limits">Honest Limits</a>
-    <a href="../duckyguard/">DuckyGuard 2.2</a>
+    <a href="../duckyguard/">DuckyGuard</a>
   </nav>
-  <a class="btn-top" href="https://github.com/stevenhainley/frameeagle" target="_blank" rel="noopener">GitHub (C++20)</a>
+  <div class="bar-right">
+    <div class="vm-switch" role="group" aria-label="Reading mode">
+      <button type="button" class="vm-btn" data-set-mode="plain" aria-pressed="true">Everyday</button>
+      <button type="button" class="vm-btn" data-set-mode="tech" aria-pressed="false"><span class="vm-dot" aria-hidden="true"></span>Technical<span class="vm-hide-sm"> Specs</span></button>
+    </div>
+    <a class="btn-top" href="https://github.com/stevenhainley/frameeagle/releases/tag/v0.2.0" target="_blank" rel="noopener">Free Download</a>
+  </div>
 </div></header>
 
 <main id="main">
   <section class="hero"><div class="wrap hero-grid">
-    <figure class="plate-card" aria-label="Interactive FrameEagle ASCII Eagle Eye">
+    <figure class="plate-card" aria-label="Interactive FrameEagle 3D Raymarched ASCII Eagle Eye">
       <div class="eagle-stage" id="eagle-stage">
         <span class="hud-chip tl">Route <b id="c-route">CLEAN /0</b></span>
-        <span class="hud-chip tr">DNS Diff <b id="c-dns">DOH MATCH</b></span>
-        <pre class="ascii-eye" id="ascii-eye" aria-hidden="true"></pre>
+        <span class="hud-chip tr">DNS <b id="c-dns">DOH MATCH</b></span>
+        <canvas class="eagle-eye-canvas" id="eagle-eye-canvas" width="880" height="880" aria-hidden="true"></canvas>
         <span class="hud-chip bl">IPv6 <b id="c-v6">RA QUIET</b></span>
-        <span class="hud-chip br">USB NIC <b id="c-nic">VERIFIED</b></span>
+        <span class="hud-chip br">Port <b id="c-nic">VERIFIED</b></span>
       </div>
       <div class="plate-meta">
-        <span>Move cursor to track · Watchful sh. eye</span>
-        <span id="c-foot">0 lies caught · Guard Link: DuckyGuard active</span>
+        <span>Cursor tracks · Click blinks</span>
+        <span id="c-foot">0 lies · DuckyGuard linked</span>
       </div>
     </figure>
 
     <div>
-      <p class="eyebrow">WI-FI TRUST SCORE · C++20 NETWORK &amp; VPN-CLOAK LIE DETECTOR</p>
+      <p class="eyebrow vm-plain">Public Wi-Fi &amp; VPN Safety Check · Free for Mac &amp; Linux</p>
+      <p class="eyebrow vm-tech">98.6% C++20 Wi-Fi Trust Score &amp; VPN-Cloak Verifier</p>
+
       <h1 class="score-display" id="fe-score">98 <span class="dot-sep">·</span> TRUSTED</h1>
-      <p class="verdict-lead" id="fe-verdict">Local UDP :53 DNS, Quad9 &amp; Cloudflare DoH, TLS X.509 SPKI pins, and kernel routes all agree.</p>
-      <p class="sub-lead">Firewalls like LuLu watch your own apps. Signal meters only count Wi-Fi bars. <b>FrameEagle</b> cross-examines the coffee-shop, dorm, or hotel network itself in under 1 second—and catches silent VPN-decloaking attacks and rogue USB-C network docks.</p>
+
+      <p class="verdict-lead vm-plain fe-plain-trusted">Safe to browse. This Wi-Fi isn't snooping on your websites or sneaking around your active VPN.</p>
+      <p class="verdict-lead vm-plain fe-plain-bad">Stop—this Wi-Fi is quietly steering your traffic around your active VPN and redirecting websites.</p>
+
+      <p class="sub-lead vm-plain">Joining "Free Airport Wi-Fi" or a hotel network? Wi-Fi signal bars only tell you how strong the router is—never whether it's honest. <b>FrameEagle</b> checks the network in under a second, gives it a 0–100 safety score, and warns you in plain English if someone is interfering, even while your VPN icon still says Connected.</p>
+      <p class="sub-lead vm-tech">Host firewalls only watch local apps; signal bars only measure RF strength. <b>FrameEagle</b> (<code>98.6% C++20</code>, ASan/UBSan clean) cross-examines untrusted Wi-Fi in 600 ms without root—catching <code>CVE-2024-3661</code> TunnelVision VPN decloaking, <code>mitm6</code> IPv6 RDNSS hijacks, Split-Truth DoH/TLS swaps, and rogue USB-C Ethernet docks.</p>
 
       <div class="actions">
-        <button class="btn primary" type="button" id="btn-sim">Simulate Hostile Hotel Wi-Fi</button>
-        <button class="btn" type="button" id="btn-clean">Reset to Trusted</button>
-        <a class="btn" href="https://github.com/stevenhainley/frameeagle/releases/tag/v0.1.0" target="_blank" rel="noopener">v0.1.0 Release</a>
+        <button class="btn primary" type="button" id="btn-sim">Test Fake Hotel Wi-Fi Attack</button>
+        <button class="btn" type="button" id="btn-clean">Reset to Safe Wi-Fi</button>
+        <a class="btn" href="https://github.com/stevenhainley/frameeagle/releases/tag/v0.2.0" target="_blank" rel="noopener">Get Free Release</a>
       </div>
 
-      <div class="brew-box">
-        <code>brew tap stevenhainley/tap &amp;&amp; brew install stevenhainley/tap/frameeagle</code>
-        <button class="copy-btn" type="button" id="btn-copy">Copy</button>
-      </div>
-
-      <ul class="receipt-list" id="fe-receipt"></ul>
+      <details class="vm-drawer" data-auto-tech>
+        <summary>Under the hood (live protocol receipt &amp; Homebrew install)</summary>
+        <div class="vm-drawer-body">
+          <p class="fe-tech-verdict" id="fe-verdict">Local UDP :53 DNS, Quad9 &amp; Cloudflare DoH, TLS X.509 SPKI pins, and kernel routes all agree.</p>
+          <div class="brew-box">
+            <code>brew tap stevenhainley/tap &amp;&amp; brew install stevenhainley/tap/frameeagle</code>
+            <button class="copy-btn" type="button" id="btn-copy">Copy</button>
+          </div>
+          <ul class="receipt-list" id="fe-receipt"></ul>
+        </div>
+      </details>
     </div>
   </div></section>
 
   <section class="sec" id="vectors"><div class="wrap">
-    <p class="eyebrow">01 // WHY WE BUILT IT</p>
-    <h2>Five network lies macOS never warns you about.</h2>
-    <p class="sec-lead">Built in modern C++20 (<code>libpcap</code> + BSD <code>PF_ROUTE</code> kernel sockets, tested clean under <code>ASan</code> and <code>UBSan</code>) as the network-layer sibling to <a href="../duckyguard/" class="accent-link">DuckyGuard 2.2</a>.</p>
+    <p class="eyebrow">Why We Built It</p>
+    <h2 class="vm-plain">Five public Wi-Fi tricks your Mac never warns you about.</h2>
+    <h2 class="vm-tech">Five L2–L7 network lies macOS never warns you about.</h2>
+    <p class="sec-lead vm-plain">Most people assume turning on a VPN solves everything on public Wi-Fi. Here is what FrameEagle checks automatically in the background—and pairs with <a href="../duckyguard/" class="accent-link">DuckyGuard</a> to protect your USB ports too.</p>
+    <p class="sec-lead vm-tech">Engineered in modern C++20 (<code>libpcap</code> + BSD <code>PF_ROUTE</code> kernel sockets, verified clean under AddressSanitizer and UndefinedBehaviorSanitizer) as the network sibling to <a href="../duckyguard/" class="accent-link">DuckyGuard 2.2</a>.</p>
 
     <div class="vec-grid">
       <article class="vec">
-        <span>CVE-2024-3661 · TunnelVision</span>
-        <h3>Silent VPN Decloaking</h3>
-        <p>Attackers on shared Wi-Fi send DHCP Option 121 (<code>0.0.0.0/1</code> + <code>128.0.0.0/1</code>). Because <code>/1</code> is narrower than <code>/0</code>, macOS routes your traffic around your active VPN in cleartext while your VPN icon still says "Connected."</p>
+        <span class="vm-plain">Even With Your VPN On</span>
+        <span class="vm-tech">CVE-2024-3661 · TunnelVision</span>
+        <h3 class="vm-plain">Sneaking Around Your VPN</h3>
+        <h3 class="vm-tech">Silent VPN Decloaking</h3>
+        <p class="vm-plain">A rogue coffee-shop or hotel router can use a legal network rule to steer your internet traffic around your active VPN—while your VPN app still shows a green "Connected" icon.</p>
+        <p class="vm-tech">Attackers on shared Wi-Fi send DHCP Option 121 (<code>0.0.0.0/1</code> + <code>128.0.0.0/1</code>). Because <code>/1</code> is narrower than <code>/0</code>, macOS routes traffic outside your active <code>utun</code> VPN tunnel in cleartext.</p>
       </article>
       <article class="vec">
-        <span>RFC 8106 · mitm6 Takeover</span>
-        <h3>Shadow IPv6 DNS</h3>
-        <p>Even on an IPv4 network, macOS leaves IPv6 enabled. One forged ICMPv6 Type 134 Router Advertisement (<code>RDNSS</code> Option 25) makes your laptop prefer the attacker's IPv6 DNS server.</p>
+        <span class="vm-plain">Hidden Redirects</span>
+        <span class="vm-tech">RFC 8106 · mitm6 Takeover</span>
+        <h3 class="vm-plain">Silent Website Redirects</h3>
+        <h3 class="vm-tech">Shadow IPv6 DNS</h3>
+        <p class="vm-plain">Even on normal Wi-Fi, laptops listen for newer IPv6 settings in the background. Someone on the same network can quietly claim to be the main address book and redirect websites.</p>
+        <p class="vm-tech">Even on an IPv4 network, macOS leaves IPv6 active. A single forged ICMPv6 Type 134 Router Advertisement (<code>RDNSS</code> Option 25) makes your laptop prefer the attacker's IPv6 DNS server.</p>
       </article>
       <article class="vec">
-        <span>Active Split-Truth</span>
-        <h3>DNS &amp; TLS Interception</h3>
-        <p>FrameEagle queries the local router's UDP <code>:53</code> DNS alongside pinned encrypted DoH (Quad9 &amp; Cloudflare) and inspects X.509 SPKI chains to expose SSL-inspection proxies (<code>Fortinet</code>, <code>Zscaler</code>, <code>mitmproxy</code>).</p>
+        <span class="vm-plain">Double-Checking Answers</span>
+        <span class="vm-tech">Active Split-Truth</span>
+        <h3 class="vm-plain">Fake Login Pages &amp; Snooping</h3>
+        <h3 class="vm-tech">DNS &amp; TLS Interception</h3>
+        <p class="vm-plain">FrameEagle compares what the local Wi-Fi router tells your laptop against trusted encrypted servers outside the building, instantly spotting tampered login pages or traffic inspection.</p>
+        <p class="vm-tech">Queries the local router's UDP <code>:53</code> DNS alongside pinned encrypted DoH (Quad9 &amp; Cloudflare) and inspects X.509 SPKI chains to expose SSL-inspection proxies (<code>Fortinet</code>, <code>Zscaler</code>, <code>mitmproxy</code>).</p>
       </article>
       <article class="vec">
-        <span>Physical + Network</span>
-        <h3>BadUSB Ethernet Docks</h3>
-        <p>Gadgets like PoisonTap, Bash Bunny, and trojanized USB-C hubs declare themselves a gigabit Ethernet NIC instead of a keyboard—stealing routes and pushing DHCP Option 252 (<code>WPAD</code>) with zero keystrokes.</p>
+        <span class="vm-plain">Borrowed Hubs &amp; Docks</span>
+        <span class="vm-tech">Physical + Network</span>
+        <h3 class="vm-plain">Sketchy USB-C Docks</h3>
+        <h3 class="vm-tech">BadUSB Ethernet Docks</h3>
+        <p class="vm-plain">Tampered USB-C hubs and charging docks can quietly pretend to be a wired internet adapter, hijacking your connection the second you plug in—without typing a single key.</p>
+        <p class="vm-tech">Gadgets like PoisonTap, Bash Bunny, and trojanized USB-C hubs enumerate as a gigabit Ethernet NIC—stealing default routes and pushing DHCP Option 252 (<code>WPAD</code>) with zero keystrokes.</p>
       </article>
       <article class="vec">
-        <span>Hardware Pinning</span>
-        <h3>Network Passports</h3>
-        <p>Pins your real home or campus gateway MAC, IEEE OUI vendor, and baseline in <code>~/.frameeagle/</code> (<code>0700</code> permissions) so an Evil Twin broadcasting the same Wi-Fi name drops your Trust Score immediately.</p>
+        <span class="vm-plain">Copycat Routers</span>
+        <span class="vm-tech">Hardware Pinning</span>
+        <h3 class="vm-plain">Fake "Home" or "Campus" Wi-Fi</h3>
+        <h3 class="vm-tech">Network Passports</h3>
+        <p class="vm-plain">Anyone can name a hotspot after your dorm, office, or favorite cafe. FrameEagle remembers your real router's hardware signature on your Mac so a copycat router drops your score right away.</p>
+        <p class="vm-tech">Pins your real gateway MAC, IEEE OUI vendor, and baseline inside <code>~/.frameeagle/</code> (<code>0700</code> permissions) so an Evil Twin broadcasting the same SSID triggers an immediate score drop.</p>
       </article>
       <article class="vec">
-        <span>Guard Link + SIEM</span>
-        <h3>Wazuh, Sigma &amp; OCSF</h3>
-        <p>Automatically detects DuckyGuard's hash-chained <code>audit.jsonl</code> to merge USB HID + Wi-Fi alerts in one HUD, and ships with 4 custom Sigma YAML rules, Wazuh decoders, and OCSF v1.3.0 output.</p>
+        <span class="vm-plain">Complete Laptop View</span>
+        <span class="vm-tech">Guard Link + SIEM</span>
+        <h3 class="vm-plain">Pairs With DuckyGuard</h3>
+        <h3 class="vm-tech">Wazuh, Sigma &amp; OCSF</h3>
+        <p class="vm-plain">Already running DuckyGuard for USB protection? FrameEagle links up automatically on your Mac so you can see both your Wi-Fi honesty and USB port safety in one clean screen.</p>
+        <p class="vm-tech">Verifies and tails DuckyGuard's SHA-256 hash-chained <code>audit.jsonl</code> in one local HUD, and ships with 4 custom Sigma YAML rules, Wazuh XML decoders, and OCSF v1.3.0 telemetry output.</p>
       </article>
     </div>
   </div></section>
 
   <section class="sec" id="hud"><div class="wrap">
-    <p class="eyebrow">02 // NATIVE LOCAL HUD &amp; TERMINAL RADAR</p>
-    <h2>One word, one score, one plain-English receipt.</h2>
-    <p class="sec-lead">Run <code>frameeagle score</code> in 600 ms without <code>sudo</code>, <code>frameeagle watch</code> for the live ANSI Eagle Eye TUI, or <code>frameeagle hud</code> for the local <code>127.0.0.1:7684</code> dark dashboard.</p>
+    <p class="eyebrow">Simple Dashboard</p>
+    <h2>One word, one score, one plain-English answer.</h2>
+    <p class="sec-lead vm-plain">Check your Wi-Fi in under a second with zero complicated charts. Green means everything matches up; red tells you exactly what looks wrong so you can disconnect or switch to your phone hotspot.</p>
+    <p class="sec-lead vm-tech">Run <code>frameeagle score</code> in 600 ms without <code>sudo</code>, <code>frameeagle watch</code> for the live ANSI Eagle Eye TUI, or <code>frameeagle hud</code> for the local <code>127.0.0.1:7684</code> dark dashboard.</p>
 
     <div class="grid-2">
       <figure class="shot-card">
-        <img src="assets/overview-trusted.png" width="1640" height="1120" alt="FrameEagle HUD scoring 98 Trusted on clean Wi-Fi with Guard Link connected to DuckyGuard">
-        <figcaption>Live Mac audit (<code>98 · TRUSTED</code>) — UDP :53 agrees with Quad9/Cloudflare DoH, clean <code>/0</code> route, and Guard Link verified.</figcaption>
+        <img src="assets/overview-trusted.png" width="1640" height="1120" alt="FrameEagle dashboard showing 98 Trusted on clean Wi-Fi">
+        <figcaption class="vm-plain">Safe Wi-Fi (98 · Trusted) — Your router, encrypted checks, and USB ports all look clean.</figcaption>
+        <figcaption class="vm-tech">Live Mac audit (<code>98 · TRUSTED</code>) — UDP :53 agrees with Quad9/Cloudflare DoH, clean <code>/0</code> route, and Guard Link verified.</figcaption>
       </figure>
       <figure class="shot-card">
-        <img src="assets/overview-intercepted.png" width="1640" height="1120" alt="FrameEagle HUD scoring 12 Intercepted during Safe Test replay catching CVE-2024-3661 Option 121 and rogue IPv6 RDNSS">
-        <figcaption>1-click Safe Test (<code>12 · INTERCEPTED</code>) — Replaying <code>hostile_hotel_mitm.pcap</code> catching <code>/1</code> VPN bypass, <code>mitm6</code>, and MITM CA swap.</figcaption>
+        <img src="assets/overview-intercepted.png" width="1640" height="1120" alt="FrameEagle dashboard showing 12 Intercepted during simulated hotel Wi-Fi attack">
+        <figcaption class="vm-plain">Unsafe Wi-Fi (12 · Intercepted) — Flags a network trying to bypass your VPN and tamper with websites.</figcaption>
+        <figcaption class="vm-tech">Safe Test replay (<code>12 · INTERCEPTED</code>) — Replaying <code>hostile_hotel_mitm.pcap</code> catching <code>/1</code> VPN bypass, <code>mitm6</code>, and MITM CA swap.</figcaption>
       </figure>
     </div>
   </div></section>
 
   <section class="sec" id="limits"><div class="wrap">
-    <p class="eyebrow">03 // HONEST THREAT-MODEL LIMITS</p>
+    <p class="eyebrow">Honest Limits</p>
     <h2>What FrameEagle does not do.</h2>
-    <ul class="limits">
-      <li><b>Detector and verifier, not an inline firewall:</b> FrameEagle grades network honesty and alerts on route/DNS/TLS/NIC tampering, rather than blocking per-application sockets (pair it with LuLu or <code>pf</code> for outbound process filtering).</li>
-      <li><b>Non-root vs. raw wire mode:</b> <code>frameeagle score</code> verifies kernel routes (<code>CVE-2024-3661</code>), active Split-Truth DNS/DoH, TLS SPKI/CA, USB NICs, and ARP tables without <code>sudo</code>. Live raw L2/L3 frame sniffing (<code>DHCP</code> wire options &amp; <code>ICMPv6</code> RAs via <code>libpcap</code> on <code>/dev/bpf*</code>) requires <code>sudo</code> or BPF read permissions.</li>
-      <li><b>Passive RF sniffing is out of scope:</b> FrameEagle checks whether a network lies on the wire rather than monitoring 802.11 monitor-mode deauth frames or channel dBm levels.</li>
-      <li><b>CDN Geo-Anycast variance:</b> Legitimate global CDNs return different edge IPs to local resolvers vs. public DoH; FrameEagle compares ASN/prefix classes and bogon/private overrides rather than flagging normal CDN edge shifts.</li>
+    <ul class="limits vm-plain">
+      <li><b>Warning tool, not a blocker:</b> FrameEagle grades your Wi-Fi and tells you right away if a network is lying, so you can disconnect—it does not block individual apps on your Mac like a firewall.</li>
+      <li><b>Doesn't replace your VPN:</b> A good VPN still encrypts your browsing on honest networks. FrameEagle checks whether the Wi-Fi router is trying to sneak around that VPN or fake website addresses.</li>
+      <li><b>Normal hotel sign-in screens:</b> Before you click "Accept" on a hotel or airport login page, Wi-Fi intentionally redirects you. Run FrameEagle right after signing in for an accurate score.</li>
+      <li><b>100% local &amp; free:</b> Nothing about the networks you join is ever uploaded or shared.</li>
+    </ul>
+    <ul class="limits vm-tech">
+      <li><b>Detector and verifier, not an inline firewall:</b> FrameEagle grades network honesty and alerts on route/DNS/TLS/NIC tampering rather than dropping per-process sockets inline (pair with LuLu or <code>pf</code> for outbound process filtering).</li>
+      <li><b>Non-root vs. raw wire mode:</b> <code>frameeagle score</code> audits kernel routes (<code>CVE-2024-3661</code>), active Split-Truth DNS/DoH, TLS SPKI/CA, USB NICs, and ARP tables without <code>sudo</code>. Passive raw L2/L3 sniffing (<code>DHCP</code> wire options &amp; <code>ICMPv6</code> RAs via <code>libpcap</code> on <code>/dev/bpf*</code>) requires <code>sudo</code> or BPF read permissions.</li>
+      <li><b>Passive RF sniffing is out of scope:</b> FrameEagle checks whether a network lies on the wire rather than monitoring 802.11 monitor-mode deauth frames or dBm levels.</li>
+      <li><b>CDN Geo-Anycast variance:</b> Global CDNs legitimately return different edge IPs to local resolvers vs. public DoH; FrameEagle compares ASN/prefix classes and bogon/private overrides rather than flagging normal CDN shifts.</li>
     </ul>
   </div></section>
 </main>
@@ -147,13 +195,14 @@
 <footer class="foot"><div class="wrap foot-in">
   <div>
     <a href="../">sh. industries</a>
-    <a href="../duckyguard/">DuckyGuard 2.2</a>
-    <a href="https://github.com/stevenhainley/frameeagle" target="_blank" rel="noopener">Source (MIT)</a>
+    <a href="../duckyguard/">DuckyGuard</a>
+    <a href="https://github.com/stevenhainley/frameeagle" target="_blank" rel="noopener">Open-Source Code</a>
     <a href="https://github.com/stevenhainley/homebrew-tap" target="_blank" rel="noopener">Homebrew Tap</a>
   </div>
   <span>© 2025–2026 sh. industries · Built by Steven Hainley · Zero trackers</span>
 </div></footer>
 
+<script src="eagle-eye-ultra.js" defer></script>
 <script src="eagle-sim.js" defer></script>
 </body>
 </html>

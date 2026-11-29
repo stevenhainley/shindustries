@@ -4,8 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; manifest-src 'self'; base-uri 'self'; object-src 'none'">
-<title>About sh. industries · Open-source security &amp; local-first software</title>
-<meta name="description" content="sh. industries is an independent security and software studio in Massachusetts founded by Steven Hainley (WPI Cybersecurity '29) in August 2025. Home of DuckyGuard 2.2 and FrameEagle 0.1.">
+<script src="assets/view-mode.js"></script>
+<title>About sh. industries · Free, Private Security Software from Massachusetts</title>
+<meta name="description" content="sh. industries is an independent Massachusetts software studio founded by Steven Hainley. Home of DuckyGuard and FrameEagle—free, private laptop security tools.">
 <link rel="canonical" href="https://shindustries.co/about.html">
 <meta name="theme-color" content="#0B0C0E">
 <meta name="color-scheme" content="dark">
@@ -16,6 +17,7 @@
 <link rel="stylesheet" href="assets/site.css">
 <link rel="stylesheet" href="assets/chrome.css">
 <link rel="stylesheet" href="assets/legal.css">
+<link rel="stylesheet" href="assets/view-mode.css">
 </head>
 <body class="doc-page">
 <a class="skip" href="#main">Skip to content</a>
@@ -23,27 +25,32 @@
 <header class="hdr top on" id="hdr"><div class="wrap top-in">
   <a class="logo co-logo" href="./" aria-label="sh. industries, home"><svg class="co-mark" viewBox="220 180 1570 900" aria-hidden="true"><path d="M526 1042Q391 1042 313.5 985.0Q236 928 230 826H407Q415 866 445.5 885.0Q476 904 534 904Q624 904 624 857Q624 838 610.5 826.5Q597 815 566 809L432 783Q248 747 248 611Q248 523 319.0 470.5Q390 418 515 418Q640 418 712.0 472.0Q784 526 790 624H613Q603 585 577.5 567.5Q552 550 503 550Q463 550 441.5 561.0Q420 572 420 594Q420 610 433.0 621.0Q446 632 472 637L610 664Q706 683 751.0 726.0Q796 769 796 842Q796 936 726.5 989.0Q657 1042 526 1042Z"/><path d="M846.0 1030V190H1030.0V512H1034.0Q1063.0 466 1110.5 442.5Q1158.0 419 1225.0 419Q1338.0 419 1404.0 488.0Q1470.0 557 1470.0 673V1030H1286.0V709Q1286.0 647 1253.5 615.0Q1221.0 583 1158.0 583Q1095.0 583 1062.5 615.0Q1030.0 647 1030.0 709V1030Z"/><circle class="co-dot" cx="1640" cy="928" r="112"/></svg></a>
   <nav class="top-nav" aria-label="Main">
-    <a href="duckyguard/">DuckyGuard 2.2</a>
-    <a href="frameeagle/">FrameEagle 0.1</a>
+    <a href="duckyguard/">DuckyGuard</a>
+    <a href="frameeagle/">FrameEagle</a>
     <a class="hide-xs" href="products.html">Products</a>
     <a href="about.html" aria-current="page">About</a>
   </nav>
-  <a class="btn btn-go btn-sm top-cta" href="./#brew-install">Install Suite</a>
+  <div class="vm-switch" role="group" aria-label="Reading mode">
+    <button type="button" class="vm-btn" data-set-mode="plain" aria-pressed="true">Everyday</button>
+    <button type="button" class="vm-btn" data-set-mode="tech" aria-pressed="false"><span class="vm-dot" aria-hidden="true"></span>Technical<span class="vm-hide-sm"> Specs</span></button>
+  </div>
+  <a class="btn btn-go btn-sm top-cta" href="./#suite">Free Download</a>
 </div></header>
 
 <main id="main">
   <section class="doc-hero"><div class="wrap">
-    <p class="eyebrow">ABOUT SH. INDUSTRIES</p>
-    <h1>Small software with honest limits and zero bloat.</h1>
-    <p class="lede">sh. industries is a Massachusetts sole proprietorship started in August 2025 by Steven Hainley while studying Cybersecurity (B.S., Law &amp; Technology minor) at Worcester Polytechnic Institute.</p>
+    <p class="eyebrow">About sh. industries</p>
+    <h1>Practical security software with plain-English limits and zero bloat.</h1>
+    <p class="lede">sh. industries is an independent software studio in Massachusetts started in August 2025 by Steven Hainley alongside his Cybersecurity degree at Worcester Polytechnic Institute.</p>
   </div></section>
 
   <section class="doc-body"><div class="wrap">
     <div class="doc-prose">
       <section>
         <h2>Why it exists</h2>
-        <p>Most student software dies in a class folder or turns into a pitch deck with no working code. I started <b>sh. industries</b> to ship real, testable endpoint defenses and local-first software—verified against live hardware and packet captures, kept 100% private on your own machine, and documented with honest limits.</p>
-        <p>Both tools in our flagship 2-layer laptop defense suite—<b>DuckyGuard 2.2</b> and <b>FrameEagle 0.1</b>—are <b>100% free and MIT-licensed open source</b> with no accounts, no subscriptions, and no Stripe paywalls.</p>
+        <p class="vm-plain">Most personal security apps either bombard you with scary pop-ups, lock basic features behind subscriptions, or bury everything in technical jargon. I started <b>sh. industries</b> to make calm, focused tools that solve real everyday problems—like borrowing a mystery USB-C cable or joining sketchy hotel Wi-Fi—while keeping everything 100% private on your own Mac.</p>
+        <p class="vm-tech">Most student security work stops at a slide deck or an unmaintained proof of concept. I started <b>sh. industries</b> to engineer, benchmark, and ship real endpoint and network defenses—tested against physical hardware and packet captures, kept 100% local on the host, and documented with explicit threat-model failure boundaries.</p>
+        <p>Both apps in our laptop protection suite—<b>DuckyGuard</b> and <b>FrameEagle</b>—are <b>completely free and open-source</b> (released under the MIT software license) with no accounts, no tracking, and no subscriptions.</p>
       </section>
 
       <section>
@@ -51,38 +58,41 @@
         <div class="doc-grid">
           <div class="doc-card">
             <div>
-              <span class="tag">Open Source · v2.2.0 · Free MIT</span>
-              <h3>DuckyGuard 2.2 (macOS)</h3>
-              <p>Apple-silicon macOS menu-bar defense against BadUSB keystroke injectors (Flipper Zero, Rubber Ducky). 0/124 keys leaked with Hold on, 148 tests, Spotlight/dropper rules (P1/P2), Lockdown mode, SHA-256 device pins, and hash-chained audit logs.</p>
+              <span class="tag">Free &amp; Open Source · Mac Menu Bar</span>
+              <h3>DuckyGuard (macOS)</h3>
+              <p class="vm-plain">Protects your Mac from fake USB cables and thumb drives that secretly pretend to be keyboards. Pauses unfamiliar keyboards on plug-in for one-click trackpad approval and includes Lockdown Mode when you step away.</p>
+              <p class="vm-tech">Apple-silicon macOS menu-bar defense against BadUSB keystroke injectors (Flipper Zero, Rubber Ducky). <code>0/124</code> keys leaked with Hold on, <code>14 us</code> Quartz CGEvent tap, Spotlight/dropper sequence rules (P1/P2), SHA-256 IOKit pins, and hash-chained <code>audit.jsonl</code> (148 tests).</p>
             </div>
-            <div class="doc-acts"><a href="duckyguard/">See DuckyGuard 2.2 →</a></div>
+            <div class="doc-acts"><a href="duckyguard/">Explore DuckyGuard</a></div>
           </div>
 
           <div class="doc-card">
             <div>
-              <span class="tag">Open Source · v0.1.0 · Free MIT</span>
-              <h3>FrameEagle 0.1 (macOS &amp; Linux)</h3>
-              <p>Modern C++20 network lie detector that grades untrusted Wi-Fi from 0 to 100 in 600 ms. Catches CVE-2024-3661 TunnelVision VPN decloaking, mitm6 IPv6 RDNSS hijacks, Split-Truth DoH/TLS swaps, and BadUSB Ethernet docks, with Guard Link + Wazuh/Sigma/OCSF export.</p>
+              <span class="tag">Free &amp; Open Source · Mac &amp; Linux</span>
+              <h3>FrameEagle (Wi-Fi &amp; VPN Check)</h3>
+              <p class="vm-plain">Grades coffee-shop, airport, campus, and hotel Wi-Fi from 0 to 100 in under a second—and warns you in one plain sentence if the network is snooping on traffic or sneaking around your active VPN.</p>
+              <p class="vm-tech">Modern <code>98.6% C++20</code> network lie detector (ASan/UBSan clean) that grades untrusted Wi-Fi from 0 to 100 in 600 ms. Catches <code>CVE-2024-3661</code> TunnelVision DHCP Option 121 VPN decloaking, <code>mitm6</code> IPv6 RDNSS hijacks, Split-Truth DoH/TLS swaps, and rogue USB-C NICs, with Wazuh/Sigma/OCSF export.</p>
             </div>
-            <div class="doc-acts"><a href="frameeagle/">Explore FrameEagle 0.1 →</a></div>
+            <div class="doc-acts"><a href="frameeagle/">Explore FrameEagle</a></div>
           </div>
 
           <div class="doc-card">
             <div>
-              <span class="tag">Distribution · Homebrew Tap</span>
-              <h3>stevenhainley/tap</h3>
-              <p>Official Homebrew tap delivering both tools in one command (<code>brew tap stevenhainley/tap</code>), clearing macOS Gatekeeper DMG quarantine cleanly for <code>duckyguard</code> alongside native C++20 builds of <code>frameeagle</code>.</p>
+              <span class="tag">One-Command Developer Install</span>
+              <h3>Official Homebrew Tap</h3>
+              <p class="vm-plain">Prefer installing Mac apps from Terminal? Our Homebrew tap installs and updates both DuckyGuard and FrameEagle cleanly in one step.</p>
+              <p class="vm-tech">Official <code>stevenhainley/tap</code> repository delivering SHA-256 verified casks and native C++20 builds (<code>brew tap stevenhainley/tap</code>), clearing DMG quarantine cleanly for <code>duckyguard</code> alongside <code>frameeagle</code>.</p>
             </div>
-            <div class="doc-acts"><a href="https://github.com/stevenhainley/homebrew-tap" target="_blank" rel="noopener">View Homebrew Tap →</a></div>
+            <div class="doc-acts"><a href="https://github.com/stevenhainley/homebrew-tap" target="_blank" rel="noopener">View Homebrew Tap</a></div>
           </div>
 
           <div class="doc-card">
             <div>
-              <span class="tag warn">Lab · Archived Concept</span>
-              <h3>Glim &amp; sh. lab</h3>
-              <p>Earlier side projects—including Glim (missed-call SMS responder prototype for local trades) and Mo-ify me (client-side face landmark experiment)—kept online as interactive showcases without active signups.</p>
+              <span class="tag warn">Studio Archive</span>
+              <h3>Glim &amp; Browser Experiments</h3>
+              <p>Earlier side projects—including Glim (missed-call SMS responder concept for local trades) and Mo-ify me (private browser camera experiment)—kept online as interactive demos.</p>
             </div>
-            <div class="doc-acts"><a href="products.html">Browse all builds →</a></div>
+            <div class="doc-acts"><a href="products.html">Browse all builds</a></div>
           </div>
         </div>
       </section>
@@ -90,10 +100,10 @@
       <section>
         <h2>Four operating rules</h2>
         <ul>
-          <li><b>Private on your device:</b> Security logs, network passports, and USB trust policies stay local in <code>0700</code> directories on your machine—never sent to cloud servers or brokers.</li>
-          <li><b>Plain-English limits:</b> Every hardware test, PCAP replay, and threat-model boundary is published openly on the product page before you install.</li>
-          <li><b>Free MIT open-source security:</b> DuckyGuard and FrameEagle are free forever under the MIT license (optional tips or future commercial utilities use Stripe with zero dark-pattern subscriptions).</li>
-          <li><b>Direct builder support:</b> One developer reads and answers bug reports, disclosures, and emails directly.</li>
+          <li><b>Private on your device:</b> Your Wi-Fi checks, USB approvals, and logs stay strictly on your own computer—never uploaded to cloud servers or ad networks.</li>
+          <li><b>Plain-English limits:</b> Every hardware test and real-world limitation is written out clearly on the page before you download anything.</li>
+          <li><b>Free &amp; open-source security:</b> DuckyGuard and FrameEagle are free forever with publicly auditable source code on GitHub.</li>
+          <li><b>Direct human support:</b> One builder reads and replies to every email, bug report, and question directly.</li>
         </ul>
       </section>
 
@@ -101,7 +111,7 @@
         <h2>Founder &amp; direct contact</h2>
         <div class="doc-callout">
           <b>Steven Hainley</b> — Founder &amp; Developer, sh. industries · B.S. Cybersecurity (Law &amp; Technology minor), Worcester Polytechnic Institute, Class of 2029 · East Taunton / Worcester, Massachusetts.<br><br>
-          Direct email: <a href="mailto:steven@shindustries.co">steven@shindustries.co</a> · Interactive 3D portrait &amp; founder note: <a href="./#founder">shindustries.co/#founder</a> · Portfolio: <a href="https://stevenhainley.net" target="_blank" rel="noopener">stevenhainley.net</a> · GitHub: <a href="https://github.com/stevenhainley" target="_blank" rel="noopener">github.com/stevenhainley</a>
+          Direct email: <a href="mailto:steven@shindustries.co">steven@shindustries.co</a> · Interactive 3D portrait: <a href="./#founder">shindustries.co/#founder</a> · Portfolio: <a href="https://stevenhainley.net" target="_blank" rel="noopener">stevenhainley.net</a> · GitHub: <a href="https://github.com/stevenhainley" target="_blank" rel="noopener">github.com/stevenhainley</a>
         </div>
       </section>
     </div>
@@ -110,9 +120,9 @@
 
 <footer class="foot"><div class="wrap">
   <div class="foot-base">
-    <span>© 2025–2026 sh. industries · Sole Proprietorship · Massachusetts, USA</span>
-    <nav aria-label="Footer"><a href="duckyguard/">DuckyGuard 2.2</a><a href="frameeagle/">FrameEagle 0.1</a><a href="glim/">Glim (Lab)</a><a href="about.html">About</a><a href="products.html">Products</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="refunds.html">Refunds</a></nav>
-    <span>Zero trackers · MIT Open Source</span>
+    <span>© 2025–2026 sh. industries · Massachusetts, USA</span>
+    <nav aria-label="Footer"><a href="duckyguard/">DuckyGuard</a><a href="frameeagle/">FrameEagle</a><a href="glim/">Glim</a><a href="about.html">About</a><a href="products.html">Products</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="refunds.html">Refunds</a></nav>
+    <span>Zero trackers · Free &amp; Open Source</span>
   </div>
 </div></footer>
 </body>

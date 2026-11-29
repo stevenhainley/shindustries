@@ -5,14 +5,15 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; manifest-src 'self'; base-uri 'self'; object-src 'none'">
 <script src="assets/legacy-hash.js"></script>
-<title>sh. industries · 2-Layer Laptop Defense Suite · DuckyGuard 2.2 &amp; FrameEagle 0.1</title>
-<meta name="description" content="sh. industries is an independent security and software studio in Massachusetts built by Steven Hainley (WPI Cybersecurity '29). Home of DuckyGuard 2.2 (macOS BadUSB blocker) and FrameEagle 0.1 (C++20 0-100 Wi-Fi Trust Score &amp; CVE-2024-3661 VPN-cloak verifier).">
+<script src="assets/view-mode.js"></script>
+<title>sh. industries · Free Mac Security Apps for Public Wi-Fi &amp; USB Ports</title>
+<meta name="description" content="Free, private Mac security apps built in Massachusetts by Steven Hainley. DuckyGuard stops fake USB cables from typing commands on your Mac, and FrameEagle gives any public Wi-Fi a 0-100 safety score in one second.">
 <link rel="canonical" href="https://shindustries.co/">
 
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="sh. industries">
-<meta property="og:title" content="sh. industries · Two blind spots. Zero blind trust.">
-<meta property="og:description" content="Open-source 2-layer laptop defense suite from Massachusetts: DuckyGuard 2.2 (macOS BadUSB &amp; HID injection blocker) + FrameEagle 0.1 (C++20 Wi-Fi Trust Score &amp; CVE-2024-3661 VPN-bypass detector).">
+<meta property="og:title" content="sh. industries · Public Wi-Fi and mystery USB cables shouldn't own your Mac.">
+<meta property="og:description" content="Two free, lightweight tools that protect your laptop away from your desk: DuckyGuard stops sneaky USB chargers from typing commands, and FrameEagle grades public Wi-Fi from 0 to 100 in one second.">
 <meta property="og:url" content="https://shindustries.co/">
 <meta property="og:image" content="https://shindustries.co/assets/og/og-duckyguard.png">
 <meta property="og:image:width" content="1200">
@@ -33,6 +34,7 @@
 <link rel="stylesheet" href="assets/site.css">
 <link rel="stylesheet" href="assets/chrome.css">
 <link rel="stylesheet" href="assets/studio.css">
+<link rel="stylesheet" href="assets/view-mode.css">
 <link rel="stylesheet" href="ascii-head-3d/sh-ascii-head.css">
 </head>
 <body class="st-page">
@@ -44,178 +46,282 @@
 <header class="hdr top" id="hdr"><div class="wrap top-in">
   <a class="logo co-logo" href="./" aria-label="sh. industries, home"><svg class="co-mark" viewBox="220 180 1570 900" aria-hidden="true"><path d="M526 1042Q391 1042 313.5 985.0Q236 928 230 826H407Q415 866 445.5 885.0Q476 904 534 904Q624 904 624 857Q624 838 610.5 826.5Q597 815 566 809L432 783Q248 747 248 611Q248 523 319.0 470.5Q390 418 515 418Q640 418 712.0 472.0Q784 526 790 624H613Q603 585 577.5 567.5Q552 550 503 550Q463 550 441.5 561.0Q420 572 420 594Q420 610 433.0 621.0Q446 632 472 637L610 664Q706 683 751.0 726.0Q796 769 796 842Q796 936 726.5 989.0Q657 1042 526 1042Z"/><path d="M846.0 1030V190H1030.0V512H1034.0Q1063.0 466 1110.5 442.5Q1158.0 419 1225.0 419Q1338.0 419 1404.0 488.0Q1470.0 557 1470.0 673V1030H1286.0V709Q1286.0 647 1253.5 615.0Q1221.0 583 1158.0 583Q1095.0 583 1062.5 615.0Q1030.0 647 1030.0 709V1030Z"/><circle class="co-dot" cx="1640" cy="928" r="112"/></svg></a>
   <nav class="top-nav" aria-label="Main">
-    <a href="duckyguard/">DuckyGuard 2.2</a>
-    <a href="frameeagle/">FrameEagle 0.1</a>
-    <a class="hide-xs" href="#suite">Suite</a>
+    <a href="duckyguard/">DuckyGuard</a>
+    <a href="frameeagle/">FrameEagle</a>
     <a class="hide-xs" href="#founder">Steven</a>
-    <a href="about.html">About</a>
+    <a class="hide-xs" href="about.html">About</a>
   </nav>
-  <a class="btn btn-go btn-sm top-cta" href="#brew-install">Install via Brew</a>
+  <div class="vm-switch" role="group" aria-label="Reading mode">
+    <button type="button" class="vm-btn" data-set-mode="plain" aria-pressed="true">Everyday</button>
+    <button type="button" class="vm-btn" data-set-mode="tech" aria-pressed="false"><span class="vm-dot" aria-hidden="true"></span>Technical<span class="vm-hide-sm"> Specs</span></button>
+  </div>
+  <a class="btn btn-go btn-sm top-cta" href="#suite">Free Download</a>
 </div></header>
 
 <main id="main">
   <section class="st-hero" aria-labelledby="hero-h"><div class="wrap st-hero-grid">
     <div>
-      <p class="st-pill"><i aria-hidden="true"></i>Massachusetts Security Studio · 2 Open-Source Defenses · MIT</p>
-      <h1 id="hero-h">Two blind spots. <em>Zero blind trust.</em></h1>
-      <p class="st-sub">Laptops blindly trust anything claiming to be a keyboard or a Wi-Fi gateway. <b>DuckyGuard 2.2</b> stops BadUSB injectors inside a <code>14 us</code> CGEvent tap (<code>0/124</code> Flipper Zero keys leaked), while <b>FrameEagle 0.1</b> (<code>98.6% C++20</code>) grades untrusted Wi-Fi from <code>0-100</code> by catching <code>CVE-2024-3661</code> TunnelVision VPN decloaking, <code>mitm6</code>, Split-Truth DoH/TLS swaps, and BadUSB Ethernet docks.</p>
+      <p class="st-pill vm-plain"><i aria-hidden="true"></i>Free Mac Security Apps · Built in Massachusetts</p>
+      <p class="st-pill vm-tech"><i aria-hidden="true"></i>Endpoint &amp; Network Engineering · Open-Source (MIT License)</p>
 
-      <div class="st-brew" id="brew-install">
+      <h1 id="hero-h" class="vm-plain">Public Wi-Fi and mystery USB cables <em>shouldn't own your Mac.</em></h1>
+      <h1 class="vm-tech" aria-hidden="true">Two blind spots. <em>Zero blind trust.</em></h1>
+
+      <p class="st-sub vm-plain">When you take your laptop to a coffee shop, hotel, or library, your Mac automatically trusts any plugged-in cable claiming to be a keyboard—and trusts whatever the public Wi-Fi tells it. <b>DuckyGuard</b> stops fake USB chargers and thumb drives from secretly typing commands on your Mac. <b>FrameEagle</b> gives any Wi-Fi network a 0–100 safety score in one second—even if someone tries to sneak around your VPN.</p>
+
+      <p class="st-sub vm-tech">Operating systems trust newly enumerated USB HID keyboards and DHCP/IPv6 routers by default. <b>DuckyGuard 2.2</b> intercepts BadUSB keystroke injectors inside a <code>14 us</code> Quartz CGEvent tap (<code>0/124</code> Flipper Zero keys leaked under connection hold), while <b>FrameEagle 0.1</b> (<code>98.6% C++20</code>) scores untrusted networks from <code>0–100</code> by catching <code>CVE-2024-3661</code> TunnelVision VPN decloaking, <code>mitm6</code> IPv6 RDNSS hijacks, Split-Truth DoH/TLS swaps, and rogue USB-C Ethernet docks.</p>
+
+      <div class="st-cta">
+        <a class="btn btn-go" href="frameeagle/">
+          <span class="vm-plain">Check Your Wi-Fi (FrameEagle)</span>
+          <span class="vm-tech">Explore FrameEagle 0.1</span>
+        </a>
+        <a class="btn btn-line" href="duckyguard/">
+          <span class="vm-plain">Download DuckyGuard for Mac</span>
+          <span class="vm-tech">Get DuckyGuard 2.2 (.dmg)</span>
+        </a>
+      </div>
+
+      <div class="st-brew vm-tech" id="brew-install">
         <div class="st-brew-row">
           <code id="st-brew-cmd">brew tap stevenhainley/tap &amp;&amp; brew install --cask duckyguard &amp;&amp; brew install frameeagle</code>
           <button class="st-brew-btn" type="button" id="st-brew-copy">Copy</button>
         </div>
-        <p class="st-brew-note">Clears Gatekeeper DMG quarantine automatically · Standalone .dmg &amp; C++20 source below</p>
+        <p class="st-brew-note">One-line Homebrew install · Clears DMG Gatekeeper quarantine automatically · Open-source (MIT License)</p>
       </div>
 
-      <div class="st-cta">
-        <a class="btn btn-go" href="frameeagle/">Explore FrameEagle 0.1 (New)</a>
-        <a class="btn btn-line" href="duckyguard/">Get DuckyGuard 2.2 (.dmg)</a>
+      <div class="vm-hint vm-plain">
+        <span>Security engineer or recruiter?</span>
+        <button type="button" class="vm-inline-link" data-set-mode="tech">Switch to Technical Specs</button>
+        <span>for C++20, kernel &amp; Flipper Zero benchmarks.</span>
+      </div>
+      <div class="vm-hint vm-tech">
+        <span>Viewing full engineering &amp; recruiter specs.</span>
+        <button type="button" class="vm-inline-link" data-set-mode="plain">Switch back to Everyday View</button>
       </div>
     </div>
 
-    <div class="st-console st-glass" aria-label="2-layer laptop defense suite console">
+    <div class="st-console st-glass" aria-label="Laptop protection overview">
       <div class="st-con-top">
-        <div class="st-tabs" role="tablist" aria-label="Defense suite views">
-          <button class="st-tab" type="button" role="tab" aria-selected="true" data-target="con-fe" data-badge="NEW · 98.6% C++20 · WI-FI TRUST SCORE">01 · FrameEagle 0.1</button>
-          <button class="st-tab" type="button" role="tab" aria-selected="false" data-target="con-dg" data-badge="MACOS 26 · v2.2.0 OUT NOW">02 · DuckyGuard 2.2</button>
-          <button class="st-tab" type="button" role="tab" aria-selected="false" data-target="con-link" data-badge="USB + WI-FI CORRELATION">03 · Guard Link + SIEM</button>
+        <div class="st-tabs" role="tablist" aria-label="Apps in the suite">
+          <button class="st-tab" type="button" role="tab" aria-selected="true" data-target="con-fe" data-badge-plain="Instant public Wi-Fi safety check" data-badge-tech="98.6% C++20 · CVE-2024-3661 · OCSF">FrameEagle (Wi-Fi)</button>
+          <button class="st-tab" type="button" role="tab" aria-selected="false" data-target="con-dg" data-badge-plain="Stops fake USB chargers &amp; drives" data-badge-tech="14 us CGEvent · 0/124 Flipper Zero">DuckyGuard (USB)</button>
+          <button class="st-tab" type="button" role="tab" aria-selected="false" data-target="con-link" data-badge-plain="Complete away-from-desk protection" data-badge-tech="Guard Link · Wazuh &amp; Sigma Rules">Together</button>
         </div>
-        <span class="st-con-badge" id="st-con-badge">NEW · 98.6% C++20 · WI-FI TRUST SCORE</span>
+        <span class="st-con-badge" id="st-con-badge">Instant public Wi-Fi safety check</span>
       </div>
 
       <div class="st-pane" id="con-fe">
         <div class="st-fe-stage">
-          <img src="frameeagle/assets/eagle-icon-256.png" width="148" height="148" alt="FrameEagle acid-lime security eagle mark on obsidian">
+          <div class="st-fe-eye" data-eagle-eye-ultra data-mode="trusted" role="img" aria-label="Interactive 3D ASCII Eagle Eye"></div>
           <div class="st-dg-stats st-fe-stats">
-            <h3>FrameEagle 0.1</h3>
-            <p>C++20 network &amp; VPN-cloak lie detector for macOS and Linux. Cross-examines coffee-shop, dorm, and hotel Wi-Fi in 600 ms without root.</p>
-            <div class="st-fe-kpis">
-              <span>0-100 Score</span>
+            <h3>FrameEagle</h3>
+            <p class="vm-plain">Ever join "Free Airport Wi-Fi" and wonder if someone is watching—even with your VPN on? FrameEagle checks the network in under a second and gives you a clear 0–100 safety score.</p>
+            <p class="vm-tech">C++20 network &amp; VPN-cloak lie detector for macOS and Linux. Cross-examines BSD <code>PF_ROUTE</code> tables, local DNS vs. Quad9/Cloudflare DoH, and TLS X.509 SPKI pins in 600 ms without root.</p>
+            <div class="st-fe-kpis vm-plain">
+              <span>0–100 Safety Score</span>
+              <span>1-Second Check</span>
+              <span>Catches VPN Tricks</span>
+              <span>100% Private</span>
+            </div>
+            <div class="st-fe-kpis vm-tech">
+              <span>0–100 Score</span>
               <span>98.6% C++20</span>
               <span>CVE-2024-3661</span>
               <span>Wazuh / Sigma</span>
             </div>
-            <div><a class="st-con-link" href="frameeagle/">Test live Wi-Fi simulator &amp; install →</a></div>
+            <div><a class="st-con-link" href="frameeagle/">Try the interactive Wi-Fi check</a></div>
           </div>
         </div>
       </div>
 
       <div class="st-pane" id="con-dg" hidden>
         <div class="st-dg-stage">
-          <img src="duckyguard/assets/duck-poster.png" width="148" height="148" alt="DuckyGuard engraved yellow cyber-duck plate on navy">
+          <img src="duckyguard/assets/duck-poster.png" width="140" height="140" alt="DuckyGuard engraved yellow duck emblem on navy">
           <div class="st-dg-stats">
-            <h3>DuckyGuard 2.2</h3>
-            <p>Open-source macOS menu-bar defense that blocks Flipper Zero &amp; BadUSB keystroke injectors inside a CGEvent tap before a shell opens.</p>
-            <div class="st-dg-kpis">
-              <span>0 / 124 held</span>
-              <span>148 tests</span>
-              <span>14 us tap</span>
-              <span>Lockdown</span>
+            <h3>DuckyGuard</h3>
+            <p class="vm-plain">Sits quietly in your Mac menu bar. If a borrowed charging cable or mystery thumb drive tries to act like a keyboard and type behind your back, DuckyGuard freezes it until you click Allow.</p>
+            <p class="vm-tech">macOS menu-bar daemon that blocks Flipper Zero &amp; BadUSB keystroke injectors inside a <code>14 us</code> Quartz CGEvent tap and quarantines untrusted USB keyboards via IOKit.</p>
+            <div class="st-dg-kpis vm-plain">
+              <span>0 Sneaky Keys</span>
+              <span>1-Click Approve</span>
+              <span>Away Lockdown</span>
+              <span>Mac Menu Bar</span>
             </div>
-            <div><a class="st-con-link" href="duckyguard/">Watch live Flipper replay &amp; download →</a></div>
+            <div class="st-dg-kpis vm-tech">
+              <span>0 / 124 Held</span>
+              <span>148 Tests</span>
+              <span>14 us Tap</span>
+              <span>SHA-256 Pins</span>
+            </div>
+            <div><a class="st-con-link" href="duckyguard/">Watch it stop a live USB attack</a></div>
           </div>
         </div>
       </div>
 
       <div class="st-pane" id="con-link" hidden>
         <div class="st-dg-stats st-pane-pad">
-          <h3>Unified Physical + Network Telemetry</h3>
-          <p>A trojanized USB-C dock can inject HID keystrokes and hijack routes over Ethernet at the same time. Guard Link bridges both layers locally.</p>
-          <ul class="st-specs st-specs-tight">
-            <li><b>Guard Link auto-discovery:</b> <code>FrameEagle</code> verifies and tails <code>DuckyGuard</code>'s SHA-256 hash-chained <code>audit.jsonl</code> in one HUD</li>
-            <li><b>OCSF v1.3.0 + Wazuh / Sigma:</b> Ships ready-to-load Wazuh XML decoders and 4 Sigma YAML detection rules for SOC pipelines</li>
-            <li><b>Zero cloud daemons:</b> Pure local sockets, <code>0700</code> state directories, and deterministic PCAP + HID replay harnesses</li>
+          <h3 class="vm-plain">Protected at the port and on the Wi-Fi</h3>
+          <h3 class="vm-tech">Unified Physical + Network Telemetry</h3>
+
+          <p class="vm-plain">Plug into an unfamiliar USB-C hub at a hotel or campus desk? DuckyGuard watches the USB port for fake keyboards while FrameEagle checks the network wire—working side by side in one private dashboard on your Mac.</p>
+          <p class="vm-tech">A trojanized USB-C dock can inject HID keystrokes and hijack routes over Ethernet simultaneously. Guard Link bridges both layers locally without cloud agents.</p>
+
+          <ul class="st-specs st-specs-tight vm-plain">
+            <li><b>One shared view:</b> FrameEagle automatically links with DuckyGuard so you can see both USB and Wi-Fi safety in one place.</li>
+            <li><b>Nothing leaves your laptop:</b> Zero accounts, zero subscriptions, and zero background cloud servers.</li>
+            <li><b>Honest about what it can't do:</b> Every real-world limit is explained in plain English before you install.</li>
           </ul>
-          <div><a class="st-con-link" href="frameeagle/#vectors">Inspect Guard Link &amp; SIEM rules →</a></div>
+          <ul class="st-specs st-specs-tight vm-tech">
+            <li><b>Guard Link auto-discovery:</b> <code>FrameEagle</code> verifies and tails <code>DuckyGuard</code>'s SHA-256 hash-chained <code>audit.jsonl</code> in one local HUD.</li>
+            <li><b>OCSF v1.3.0 + Wazuh / Sigma:</b> Ships ready-to-load Wazuh XML decoders and 4 Sigma YAML detection rules for SOC pipelines.</li>
+            <li><b>Zero cloud daemons:</b> Owner-only <code>0700</code> state directories and deterministic PCAP + HID replay harnesses.</li>
+          </ul>
+          <div><a class="st-con-link" href="frameeagle/#vectors">See how both tools work together</a></div>
         </div>
       </div>
     </div>
   </div></section>
 
-  <section class="st-proof" aria-label="Studio benchmarks"><div class="wrap st-proof-grid">
-    <div class="st-proof-item"><b>0 / 124 keys leaked</b><span>DuckyGuard 2.2 Flipper Zero hardware hold test</span></div>
-    <div class="st-proof-item"><b>600 ms Wi-Fi verdict</b><span>FrameEagle 0.1 non-root L3-L7 route, DoH &amp; TLS audit</span></div>
-    <div class="st-proof-item"><b>ASan + UBSan clean</b><span>C++20 L2-L7 PCAP fuzzing &amp; 148 passing HID tests</span></div>
-    <div class="st-proof-item"><b>100% local · MIT OSS</b><span>Zero open cloud ports, zero telemetry, published limits</span></div>
+  <section class="st-proof" aria-label="Why people use sh. industries"><div class="wrap">
+    <div class="st-proof-grid vm-plain">
+      <div class="st-proof-item"><b>Stops rogue USB cables</b><span>Blocks fake chargers and thumb drives that secretly type commands when plugged in.</span></div>
+      <div class="st-proof-item"><b>Grades public Wi-Fi 0–100</b><span>Checks in one second if hotel, airport, or cafe Wi-Fi is safe or intercepting traffic.</span></div>
+      <div class="st-proof-item"><b>100% private on your Mac</b><span>No accounts, no subscriptions, and zero personal data ever leaves your laptop.</span></div>
+      <div class="st-proof-item"><b>Free &amp; open-source</b><span>Completely free to use, with every source file and limitation published openly.</span></div>
+    </div>
+    <div class="st-proof-grid vm-tech">
+      <div class="st-proof-item"><b>0 / 124 keys leaked</b><span>DuckyGuard 2.2 physical Flipper Zero hardware hold benchmark</span></div>
+      <div class="st-proof-item"><b>600 ms Wi-Fi verdict</b><span>FrameEagle 0.1 non-root BSD PF_ROUTE, DoH &amp; X.509 SPKI audit</span></div>
+      <div class="st-proof-item"><b>ASan + UBSan clean</b><span>98.6% C++20 L2–L7 PCAP fuzzing &amp; 148 passing pytest/Hypothesis tests</span></div>
+      <div class="st-proof-item"><b>Open-Source (MIT License)</b><span>Zero open cloud ports, SHA-256 release digests, and Wazuh/Sigma rules</span></div>
+    </div>
   </div></section>
 
   <section class="st-sec" id="suite" aria-labelledby="prod-h"><div class="wrap">
-    <p class="st-eyebrow">01 // THE 2-LAYER LAPTOP DEFENSE SUITE</p>
-    <h2 class="st-h2" id="prod-h">Port trust and network trust, verified locally.</h2>
-    <p class="st-lead">Two free, MIT-licensed endpoint defenses engineered to catch what default macOS permissions and VPN status icons miss.</p>
+    <p class="st-eyebrow">Flagship Protection Suite</p>
+    <h2 class="st-h2 vm-plain" id="prod-h">Peace of mind when you work away from home.</h2>
+    <h2 class="st-h2 vm-tech">Port trust and network trust, verified locally.</h2>
+    <p class="st-lead vm-plain">Two small, free apps built to catch the everyday laptop risks that normal antivirus software and VPN icons miss.</p>
+    <p class="st-lead vm-tech">Two open-source (MIT License) endpoint defenses engineered to close physical USB HID and L2–L7 network blind spots without kernel extensions or cloud telemetry.</p>
 
     <div class="st-flagships">
       <article class="st-card st-glass dg-accent" id="goodducky">
         <div>
           <div class="st-card-head">
-            <span class="st-badge gold">Layer 1 · Physical USB / HID · macOS 26</span>
-            <span class="st-price-tag">v2.2.0 · Free MIT</span>
+            <span class="st-badge gold vm-plain">USB &amp; Charger Protection · Mac Menu Bar</span>
+            <span class="st-badge gold vm-tech">Physical USB / HID · macOS 26 Apple Silicon</span>
+            <span class="st-price-tag vm-plain">Free Download</span>
+            <span class="st-price-tag vm-tech">v2.2.0 · Open Source (MIT)</span>
           </div>
-          <h3>DuckyGuard 2.2</h3>
-          <p>Keyboards that type too fast get stopped. Scores inter-key cadence, 1-2 ms key-release signatures, and Spotlight/dropper command sequences inside a <code>14 us</code> CGEvent tap, quarantines untrusted keyboards on plug-in, and pins hardware descriptors with SHA-256.</p>
-          <ul class="st-specs">
-            <li>0 of 124 injected chars landed with Hold on (real Flipper Zero hardware test)</li>
-            <li>Rules P1 &amp; P2 block <code>Cmd+Space</code> Spotlight launchers and jittered shell droppers</li>
-            <li>Indefinite Lockdown mode + hash-chained <code>audit.jsonl</code> verified via CLI (148 tests)</li>
+          <h3>DuckyGuard</h3>
+          <p class="vm-plain">Borrowing a USB-C cable at the library or leaving your MacBook on a cafe table? Identical-looking cables and thumb drives can pretend to be a keyboard and type commands in half a second. DuckyGuard pauses any unfamiliar keyboard the moment it's plugged in so you approve it with one click on your trackpad.</p>
+          <p class="vm-tech">Scores inter-key cadence, <code>1–2 ms</code> synthetic key-release dwell times, and Spotlight/dropper command chords inside a <code>14 us</code> Quartz CGEvent tap, quarantines untrusted IOKit keyboards on attach, and pins hardware descriptors with SHA-256.</p>
+
+          <ul class="st-specs vm-plain">
+            <li>Pauses unknown USB keyboards before a single sneaky character reaches your screen</li>
+            <li>Includes <b>Lockdown Mode</b> for when you step away from your laptop in public</li>
+            <li>Explains every alert in one plain sentence—100% private on your Mac</li>
           </ul>
+          <ul class="st-specs vm-tech">
+            <li><code>0 / 124</code> injected characters landed with Hold enabled on a real Flipper Zero</li>
+            <li>Rules P1 &amp; P2 block <code>Cmd+Space</code> Spotlight openers and jittered droppers (<code>3–5</code> chars max on timing alone)</li>
+            <li>Indefinite Lockdown mode + tamper-evident SHA-256 hash-chained <code>audit.jsonl</code> (148 passing tests)</li>
+          </ul>
+
+          <details class="vm-drawer vm-plain">
+            <summary>Under the hood (how it detects fake keyboards)</summary>
+            <div class="vm-drawer-body">
+              <ul>
+                <li><b>Finger vs. microchip timing:</b> Real fingers hold a key down for <code>60–150 ms</code>; hardware injectors like a Flipper Zero release keys in <code>1–2 ms</code>.</li>
+                <li><b>Hardware-tested:</b> Blocked <code>124 of 124</code> Flipper Zero keystrokes with connection hold on, backed by 148 automated tests and a SHA-256 verified audit log.</li>
+                <li><b>Developer install:</b> <code>brew tap stevenhainley/tap &amp;&amp; brew install --cask duckyguard</code></li>
+              </ul>
+            </div>
+          </details>
         </div>
         <div class="st-card-acts">
-          <a class="btn btn-go" href="duckyguard/">Get DuckyGuard 2.2</a>
-          <a class="st-text-link" href="https://github.com/stevenhainley/duckyguard" target="_blank" rel="noopener">Source &amp; 148 tests on GitHub →</a>
+          <a class="btn btn-go" href="duckyguard/">
+            <span class="vm-plain">Download DuckyGuard</span>
+            <span class="vm-tech">Inspect DuckyGuard 2.2</span>
+          </a>
+          <a class="st-text-link" href="https://github.com/stevenhainley/duckyguard" target="_blank" rel="noopener">View open-source code</a>
         </div>
       </article>
 
       <article class="st-card st-glass fe-accent" id="frameeagle">
         <div>
           <div class="st-card-head">
-            <span class="st-badge lime">Layer 2 · Wi-Fi &amp; VPN Verifier · C++20</span>
-            <span class="st-price-tag">v0.1.0 · Free MIT</span>
+            <span class="st-badge lime vm-plain">Public Wi-Fi &amp; VPN Check · Mac &amp; Linux</span>
+            <span class="st-badge lime vm-tech">C++20 Wi-Fi &amp; VPN Verifier · macOS &amp; Linux</span>
+            <span class="st-price-tag vm-plain">Free Download</span>
+            <span class="st-price-tag vm-tech">v0.1.0 · Open Source (MIT)</span>
           </div>
-          <h3>FrameEagle 0.1</h3>
-          <p>Grades untrusted coffee-shop, campus, and hotel Wi-Fi from <code>0-100</code> in under a second. Cross-checks BSD <code>PF_ROUTE</code> kernel tables, local UDP <code>:53</code> vs. Quad9/Cloudflare DoH, TLS X.509 SPKI chains, and USB-C Ethernet docks.</p>
-          <ul class="st-specs">
-            <li>Catches <code>CVE-2024-3661</code> TunnelVision DHCP Option 121 <code>/1</code> silent VPN decloaking</li>
-            <li>Exposes <code>mitm6</code> IPv6 RDNSS takeovers, SSL-inspection proxies, and rogue WPAD docks</li>
-            <li>Live ANSI TUI (<code>frameeagle watch</code>), local HUD, Guard Link, and Wazuh/Sigma/OCSF export</li>
+          <h3>FrameEagle</h3>
+          <p class="vm-plain">Ever join "Free Hotel Wi-Fi" and wonder if someone is snooping—even with your VPN turned on? Public routers can legally push routing rules that steer your traffic around an active VPN while your VPN icon still says "Connected." FrameEagle checks your Wi-Fi in one second and scores its honesty from 0 to 100.</p>
+          <p class="vm-tech">Written in <code>98.6% C++20</code> (<code>libpcap</code> + BSD <code>PF_ROUTE</code> kernel sockets, ASan/UBSan clean). Audits untrusted Wi-Fi in 600 ms without root by cross-examining kernel routing tables, UDP <code>:53</code> vs. pinned Quad9/Cloudflare DoH, TLS X.509 SPKI chains, and USB-C Ethernet NICs.</p>
+
+          <ul class="st-specs vm-plain">
+            <li>Catches public Wi-Fi networks that quietly route traffic around your active VPN</li>
+            <li>Remembers your real home and campus routers to spot copycat Wi-Fi names</li>
+            <li>Translates network checks into one plain-English answer you can act on</li>
           </ul>
+          <ul class="st-specs vm-tech">
+            <li>Detects <code>CVE-2024-3661</code> TunnelVision DHCP Option 121 <code>/1</code> silent VPN decloaking</li>
+            <li>Flags <code>mitm6</code> ICMPv6 RDNSS takeovers, TLS inspection proxies, and rogue WPAD USB docks</li>
+            <li>Includes live ANSI TUI (<code>frameeagle watch</code>), local HUD, Guard Link, and Wazuh/Sigma/OCSF export</li>
+          </ul>
+
+          <details class="vm-drawer vm-plain">
+            <summary>Under the hood (C++20 &amp; VPN bypass detection)</summary>
+            <div class="vm-drawer-body">
+              <ul>
+                <li><b>Catches TunnelVision (<code>CVE-2024-3661</code>):</b> Detects rogue DHCP Option 121 <code>/1</code> routes that force macOS and Linux to send cleartext traffic outside an active VPN tunnel.</li>
+                <li><b>Split-Truth DNS &amp; TLS:</b> Compares your local router's answers against encrypted Cloudflare &amp; Quad9 DNS-over-HTTPS and checks certificate fingerprints in 600 ms.</li>
+                <li><b>Developer install:</b> <code>brew tap stevenhainley/tap &amp;&amp; brew install frameeagle</code></li>
+              </ul>
+            </div>
+          </details>
         </div>
         <div class="st-card-acts">
-          <a class="btn btn-go" href="frameeagle/">Explore FrameEagle 0.1</a>
-          <a class="st-text-link" href="https://github.com/stevenhainley/frameeagle" target="_blank" rel="noopener">C++20 source &amp; PCAPs on GitHub →</a>
+          <a class="btn btn-go" href="frameeagle/">
+            <span class="vm-plain">Try FrameEagle</span>
+            <span class="vm-tech">Inspect FrameEagle 0.1</span>
+          </a>
+          <a class="st-text-link" href="https://github.com/stevenhainley/frameeagle" target="_blank" rel="noopener">View open-source code</a>
         </div>
       </article>
     </div>
   </div></section>
 
   <section class="st-sec st-sec-line" id="lab" aria-labelledby="lab-h"><div class="wrap">
-    <p class="st-eyebrow">02 // SH. LAB · ARCHIVED SIDE PROJECTS</p>
-    <h2 class="st-h2" id="lab-h">Concepts and prototypes kept in the open.</h2>
-    <p class="st-lead">Earlier side projects that aren't open for signups right now, left online so you can test the interactive ideas behind them.</p>
+    <p class="st-eyebrow">Studio Archive</p>
+    <h2 class="st-h2" id="lab-h">Earlier prototypes kept online to explore.</h2>
+    <p class="st-lead">Smaller experiments and concept builds that aren't open for signups, left live so you can try them right in your browser.</p>
 
     <div class="st-lab-grid">
       <article class="st-lab-card">
         <div class="st-lab-top">
           <span class="gt" aria-hidden="true"><svg><use href="#glim"/></svg></span>
           <h3>Glim</h3>
-          <span class="st-lab-status">Concept · Not Available</span>
+          <span class="st-lab-status">Archived Concept</span>
         </div>
-        <p>A missed-call SMS responder prototype built for local trades and service shops. When a shop misses a call on a job, Glim drafts an instant reply in the owner's voice and waits for 1-tap approval. Archived as an interactive concept showcase.</p>
+        <p>A missed-call text responder prototype designed for local tradespeople. When a plumber or electrician misses a call on a job, Glim drafts a helpful text reply in their voice and waits for one-tap approval.</p>
         <div class="st-lab-foot">
-          <span class="st-lab-note">Expo PWA + Python/Twilio prototype</span>
-          <a class="st-con-link" href="glim/">View interactive concept →</a>
+          <span class="st-lab-note">Interactive phone workflow preview</span>
+          <a class="st-con-link" href="glim/">Try interactive preview</a>
         </div>
       </article>
 
       <article class="st-lab-card">
         <div class="st-lab-top">
           <h3>Mo-ify me</h3>
-          <span class="st-lab-status exp">Browser Experiment</span>
+          <span class="st-lab-status exp">Browser Toy</span>
         </div>
-        <p>A lightweight, 100% browser-local face-landmark experiment built for Movember men's health awareness. Runs completely client-side so your photo never leaves your device.</p>
+        <p>A playful camera experiment built for Movember men's health awareness. Runs 100% inside your browser tab so your photo never leaves your device.</p>
         <div class="st-lab-foot">
-          <span class="st-lab-note">Client-side canvas experiment</span>
-          <a class="st-con-link" href="mo-ify/">Open experiment →</a>
+          <span class="st-lab-note">Private on-device canvas experiment</span>
+          <a class="st-con-link" href="mo-ify/">Open experiment</a>
         </div>
       </article>
     </div>
@@ -224,19 +330,23 @@
   <section class="st-sec st-sec-line" id="founder" aria-labelledby="note-h"><div class="wrap st-founder-grid">
     <div class="st-bust-col">
       <div data-sh-ascii-head data-atlas="ascii-head-3d/sh-head-atlas.png"></div>
-      <p class="st-bust-caption">[ MOVE OR DRAG ACROSS PORTRAIT · CLICK FOR SHOCKWAVE ]</p>
+      <p class="st-bust-caption">Move or drag across the portrait · Click to send a ripple</p>
     </div>
     <div class="st-founder-copy">
-      <p class="st-eyebrow">03 // BEHIND THE STUDIO</p>
+      <p class="st-eyebrow">Behind the Studio</p>
       <h2 class="st-h2" id="note-h">Hi, I'm Steven.</h2>
-      <div class="st-letter">
-        <p>I started <b>sh. industries</b> in August 2025 alongside my Cybersecurity B.S. (Law &amp; Technology minor) at Worcester Polytechnic Institute ('29) so I could build and ship real, testable security software instead of letting ideas sit in class folders.</p>
-        <p><b>DuckyGuard 2.2</b> started after I built a $6 Raspberry Pi Pico BadUSB injector and wanted an honest macOS defense tested against a real Flipper Zero. <b>FrameEagle 0.1</b> tackles the other silent blind spot on my laptop—untrusted Wi-Fi and rogue USB-C docks that bypass active VPNs—written in modern C++20 with every detection boundary published openly.</p>
+      <div class="st-letter vm-plain">
+        <p>I started <b>sh. industries</b> in August 2025 while studying Cybersecurity at Worcester Polytechnic Institute ('29). Most security tools are either locked behind enterprise sales calls or written in intimidating jargon—so I wanted to build calm, honest tools that anyone with a laptop can actually understand and use.</p>
+        <p><b>DuckyGuard</b> started after I built a $6 USB gadget for a project and saw firsthand how fast a fake charging cable can type commands on an unlocked Mac. <b>FrameEagle</b> grew out of traveling and wanting a straight answer on whether hotel or coffee-shop Wi-Fi was messing with my connection. Both are free, private, and open-source.</p>
+      </div>
+      <div class="st-letter vm-tech">
+        <p>I founded <b>sh. industries</b> in August 2025 alongside my B.S. in Cybersecurity (Law &amp; Technology minor, 3.7 GPA) at Worcester Polytechnic Institute ('29) to engineer, benchmark, and ship real open-source security software instead of leaving prototypes in class folders.</p>
+        <p><b>DuckyGuard 2.2</b> grew out of building a Raspberry Pi Pico W USB HID injector and testing Quartz <code>CGEvent</code> + <code>IOKit</code> defenses against a physical Flipper Zero (<code>0/124</code> keys leaked under hold, 148 tests). <b>FrameEagle 0.1</b> pairs <code>98.6% C++20</code> packet/route verification (<code>CVE-2024-3661</code>, <code>mitm6</code>, DoH/SPKI) with OCSF and Wazuh/Sigma detection rules—distributed via <code>stevenhainley/tap</code> with explicit threat-model limits.</p>
       </div>
       <div class="st-sig">
         <div>
           <span class="st-sig-name">Steven Hainley</span>
-          <span class="st-sig-role">Founder &amp; Developer · sh. industries · WPI Cybersecurity '29</span>
+          <span class="st-sig-role">Founder · sh. industries · WPI Cybersecurity '29</span>
         </div>
         <div class="st-cta st-sig-cta">
           <a class="btn btn-line btn-sm" href="about.html">About the studio</a>
@@ -250,20 +360,21 @@
 
 <footer class="foot"><div class="wrap">
   <section class="help" aria-labelledby="help-h">
-    <h2 class="help-h" id="help-h">Where to write</h2>
+    <h2 class="help-h" id="help-h">Get in touch</h2>
     <ul class="help-list" role="list">
-      <li><a href="mailto:steven@shindustries.co"><b>Email Steven</b><span>DuckyGuard &amp; FrameEagle questions, bug reports, security disclosures, or anything else.</span><em>steven@shindustries.co</em></a></li>
-      <li><a href="https://github.com/stevenhainley" target="_blank" rel="noopener"><b>GitHub &amp; Homebrew Tap</b><span>MIT source repos, PCAP &amp; Flipper Zero benchmarks, SHA-256 checksums, and stevenhainley/tap.</span><em>github.com/stevenhainley</em></a></li>
+      <li><a href="mailto:steven@shindustries.co"><b>Email Steven</b><span>Questions about DuckyGuard or FrameEagle, bug reports, security notes, or feedback.</span><em>steven@shindustries.co</em></a></li>
+      <li><a href="https://github.com/stevenhainley" target="_blank" rel="noopener"><b>Open-Source Code</b><span>Full source repositories, hardware test results, release downloads, and Homebrew tap.</span><em>github.com/stevenhainley</em></a></li>
     </ul>
   </section>
   <div class="foot-base">
-    <span>© 2025–2026 sh. industries · Sole Proprietorship · Massachusetts, USA</span>
-    <nav aria-label="Footer"><a href="duckyguard/">DuckyGuard 2.2</a><a href="frameeagle/">FrameEagle 0.1</a><a href="glim/">Glim (Lab)</a><a href="about.html">About</a><a href="products.html">Products</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="refunds.html">Refunds</a></nav>
-    <span>Zero trackers · MIT Open Source</span>
+    <span>© 2025–2026 sh. industries · Massachusetts, USA</span>
+    <nav aria-label="Footer"><a href="duckyguard/">DuckyGuard</a><a href="frameeagle/">FrameEagle</a><a href="glim/">Glim</a><a href="about.html">About</a><a href="products.html">Products</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="refunds.html">Refunds</a></nav>
+    <span>Zero trackers · Free &amp; Open Source</span>
   </div>
 </div></footer>
 
 <script src="assets/studio.js" defer></script>
+<script src="assets/eagle-eye-ultra.js" defer></script>
 <script src="ascii-head-3d/sh-head-meta.js" defer></script>
 <script src="ascii-head-3d/sh-ascii-head.js" defer></script>
 </body>

@@ -15,7 +15,10 @@
   tabs.forEach(function(tab){
     tab.addEventListener('click', function(){
       var id = tab.getAttribute('data-target');
-      var label = tab.getAttribute('data-badge') || '';
+      var isTech = document.documentElement.classList.contains('tech-mode');
+      var label = isTech
+        ? (tab.getAttribute('data-badge-tech') || tab.getAttribute('data-badge') || '')
+        : (tab.getAttribute('data-badge-plain') || tab.getAttribute('data-badge') || '');
       tabs.forEach(function(t){ t.setAttribute('aria-selected', t === tab ? 'true' : 'false'); });
       panes.forEach(function(p){ p.hidden = p.id !== id; });
       if (badge) badge.textContent = label;

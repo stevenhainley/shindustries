@@ -87,9 +87,11 @@ p { margin: 0; }
 .tabs a[aria-current="true"] { color: var(--color-text); border-bottom-color: var(--color-accent); }
 .sister-tab { margin-left: auto; flex: 0 0 auto; font-family: var(--font-mono); font-size: var(--text-label); letter-spacing: var(--track-label); text-transform: uppercase; text-decoration: none; color: var(--color-accent); padding: 6px 0; white-space: nowrap; }
 .sister-tab:hover { color: var(--color-accent-hi); text-decoration: underline; }
+.bar-right { display: flex; align-items: center; gap: 10px; margin-left: auto; flex: 0 0 auto; }
+.sister-tab + .bar-right { margin-left: 0; }
 .bar .ghost { margin-left: 0; font-size: 17px; padding: 6px 12px 4px; min-height: 36px; }
-@media (max-width: 859px) { .sister-tab { display: none; } .bar .ghost { margin-left: auto; } }
-@media (max-width: 719px) { .home span { display: none; } .tabs { gap: 18px; } .bar-in { gap: 16px; } }
+@media (max-width: 959px) { .sister-tab { display: none; } }
+@media (max-width: 719px) { .home span { display: none; } .tabs { gap: 14px; } .bar-in { gap: 10px; } .bar .ghost { display: none; } }
 
 /* ── the scene: the plate stays while the Overview and the replay scroll past it ── */
 .scene { display: grid; gap: var(--space-xl); padding-top: var(--space-lg); }
