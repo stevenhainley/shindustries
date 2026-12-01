@@ -1,6 +1,6 @@
 /* ==========================================================================
    sh. industries — FrameEagle v0.2.0 Ultra-Dense 3D Raymarched ASCII Eagle Eye
-   12,500+ live TrueColor (24-bit RGB) shaded ASCII glyphs @ locked 60fps
+   Live TrueColor shaded ASCII glyphs
    Zero dependencies · Strict CSP Safe (`script-src 'self'; style-src 'self'`)
    ========================================================================== */
 (function (root) {

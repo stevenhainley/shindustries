@@ -1,4 +1,4 @@
-/* Interactive 60fps 3D Raymarched ASCII Eagle Eye + Safe-Test Wi-Fi Trust Score Replay (strict CSP). */
+/* Interactive ASCII eagle eye + safe-test trust score replay (strict CSP). */
 (function () {
   "use strict";
 
@@ -47,18 +47,18 @@
         "<li><b>[PASS]</b> IPv6 SLAAC / mitm6: Zero rogue ICMPv6 Type 134 RDNSS advertisements</li>" +
         "<li><b>[PASS]</b> USB-C NIC &amp; ARP Passport: Gateway 192.168.68.1 matches pinned hardware OUI</li>";
     } else {
-      scoreEl.innerHTML = '12 <span class="dot-sep">&middot;</span> INTERCEPTED';
-      verdictEl.textContent = "DHCP Option 121 injected narrow route 0.0.0.0/1 via 192.168.42.207 to decloak VPN traffic while rogue IPv6 RDNSS and DNS spoofing fired.";
+      scoreEl.innerHTML = '0 <span class="dot-sep">&middot;</span> INTERCEPTED';
+      verdictEl.textContent = "DHCP Option 121 injected narrow route 0.0.0.0/1 via 192.168.42.207 to decloak VPN traffic while your VPN client still shows Connected.";
       cRoute.textContent = "HIJACK /1"; cRoute.className = "bad";
       cDns.textContent = "BOGON IP"; cDns.className = "bad";
       cV6.textContent = "ROGUE RDNSS"; cV6.className = "bad";
       cNic.textContent = "WPAD + ARP"; cNic.className = "bad";
-      cFoot.textContent = "7 hostile frames · PCAP replay";
+      cFoot.textContent = "crafted safe test · offline";
       receiptEl.innerHTML =
-        '<li><b class="bad">[-35]</b> TunnelVision (CVE-2024-3661): DHCP Option 121 pushed 0.0.0.0/1 + 128.0.0.0/1 bypassing utun4 VPN</li>' +
-        '<li><b class="bad">[-25]</b> Split-Truth DNS Lie: Local DNS answered 192.168.42.207 for apple.com vs DoH 17.253.144.10</li>' +
-        '<li><b class="bad">[-15]</b> mitm6 Takeover: ICMPv6 Type 134 RA injected rogue IPv6 RDNSS fe80::dead:beef</li>' +
-        '<li><b class="bad">[-13]</b> Evil Dock / ARP Flip: Gateway MAC flipped to Hak5 OUI + DHCP Option 252 WPAD proxy pushed</li>';
+        '<li><b class="bad">[-45]</b> TunnelVision (CVE-2024-3661): DHCP Option 121 pushed 0.0.0.0/1 + 128.0.0.0/1 bypassing utun4 VPN</li>' +
+        '<li><b class="bad">[-35]</b> DNS answer: reply on the wire gave private IP 192.168.42.207 for a public domain</li>' +
+        '<li><b class="bad">[-30]</b> mitm6 Takeover: ICMPv6 Type 134 RA injected rogue IPv6 RDNSS fe80::dead:beef</li>' +
+        '<li><b class="bad">[-25]</b> WPAD: DHCP Option 252 pushed a proxy URL. Biggest penalty per group; 4 groups clamp the score to 0</li>';
     }
   }
 
@@ -67,7 +67,7 @@
 
   if (btnCopy) {
     btnCopy.addEventListener("click", function () {
-      var cmd = "brew tap stevenhainley/tap && brew install stevenhainley/tap/frameeagle";
+      var cmd = "brew install stevenhainley/tap/frameeagle";
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(cmd).then(function () {
           btnCopy.textContent = "Copied";
