@@ -189,7 +189,7 @@ body.intercepted .btn.primary.sim-active { background: var(--danger); border-col
   display: flex; align-items: center; justify-content: space-between; gap: 12px;
   font-family: var(--fm); font-size: 12.5px; color: var(--ink); margin-bottom: 14px;
 }
-.brew-box code { color: var(--sh-green); overflow-x: auto; white-space: nowrap; }
+.brew-box code { color: var(--sh-green); overflow-wrap: anywhere; white-space: normal; min-width: 0; }
 .copy-btn {
   cursor: pointer; font-family: var(--fb); font-size: 12px; font-weight: 600;
   background: var(--bg-3); color: var(--ink); border: 1px solid var(--line-hi); border-radius: 999px; padding: 5px 12px;
